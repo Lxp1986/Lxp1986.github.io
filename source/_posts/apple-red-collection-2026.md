@@ -1,7 +1,7 @@
 ---
 title: 苹果今天发了新 (RED) 系列，Apple Pay 捐赠窗口写到 12 月 4 日，中国大陆能不能买官方没写
 date: 2026-11-30 23:30:00
-updated: 2026-11-30 23:30:00
+updated: 2026-12-01 19:16:00
 permalink: posts/2026/11/30/apple-red-collection-2026/
 categories:
   - 开发运维
@@ -10,7 +10,7 @@ tags:
   - (RED)
   - 资讯
   - Apple Pay
-description: 苹果新闻室 2026-11-30 发布新 (RED) 系列，纪念世界艾滋病日及与 (RED) 合作 20 年。五款产品是 HomePod mini 2、Apple Watch Series 12、配 FineWoven Key Ring 的 AirTag、配 Wrist Strap 的 AirPods Pro 3，以及 AirPods Max 2。新闻稿只写了美元标价；即日起至 12 月 4 日用 Apple Pay 在 apple.com、Apple Store 应用或 Apple Store 门店消费，苹果会另向全球基金捐 5 美元，上限 300 万美元，且仅限部分市场。正文未提及中国大陆是否销售或能否参与捐赠。
+description: 苹果新闻室 2026-11-30 发布新 (RED) 系列，纪念世界艾滋病日及与 (RED) 合作 20 年。五款产品是 HomePod mini 2、Apple Watch Series 12、配 FineWoven Key Ring 的 AirTag、配 Wrist Strap 的 AirPods Pro 3，以及 AirPods Max 2。新闻稿只写了美元标价；即日起至 12 月 4 日用 Apple Pay 在 apple.com、Apple Store 应用或 Apple Store 门店消费，苹果会另向全球基金捐 5 美元，上限 300 万美元，且仅限部分市场。当时正文未提及中国大陆是否销售。2026-12-01 更新：大陆官网已能购买，文中列出核对过的人民币价格；Apple Pay 捐赠是否适用于大陆仍未见官方说明。
 cover: /img/apple-red-collection-2026-cover.png
 ---
 
@@ -46,12 +46,24 @@ AirTag 配 FineWoven Key Ring (RED) 59 美元，算这五款里最便宜的。Ai
 
 ![示意图：五款产品的美元标价，以及新闻稿里不同的可订范围；正文未提及中国大陆](/img/apple-red-collection-2026-availability.png)
 
-<small>示意图，按新闻稿 Pricing and Availability 一节整理。正文没有列出这些“其他国家和地区”的名单，也没有提到中国大陆。</small>
+<small>示意图，按新闻稿 Pricing and Availability 一节整理。图上没有列出这些“其他国家和地区”的名单，当时也没把中国大陆画进去。</small>
 
 ## 中国大陆能不能买，稿子里没写
 
-我人在中国大陆，最想先确认的就是这边能不能买，以及用 Apple Pay 那 5 美元捐赠算不算数。我把原文搜了一遍，China 和 mainland 都是 0 次，香港、澳门作为销售地也没出现。台湾只在 App Store 活动里出现过一次，说有一款游戏是跟 Taiwan AIDS Society 合作的，跟这五款硬件在哪卖不是一回事。美元价格我按原文抄，不会改写成人民币售价，也不会编一条大陆购买路径。Apple Pay 捐赠那条同样只写了“部分市场”，我就不猜了。
+我人在中国大陆，最想先确认的就是这边能不能买，以及用 Apple Pay 那 5 美元捐赠算不算数。我把原文搜了一遍，China 和 mainland 都是 0 次，香港、澳门作为销售地也没出现。台湾只在 App Store 活动里出现过一次，说有一款游戏是跟 Taiwan AIDS Society 合作的，跟这五款硬件在哪卖不是一回事。当时美元价格我按原文抄，没改写成人民币，也没编一条大陆购买路径。Apple Pay 捐赠那条同样只写了“部分市场”，我就不猜了。
 
 新闻稿后半还提了 Apple Music、Apple Books、Apple TV 应用和 App Store 上的世界艾滋病日内容。Books 那组专题写明了是在美国。这些我没逐个点进去核对，只是记一下官方有写。
 
-要看后来有没有改价格、改上市范围，还是以[苹果新闻室这篇](https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products/)为准。
+新闻稿本身后来有没有改价、改范围，还是以[苹果新闻室这篇](https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products/)为准。
+
+## 2026-12-01 更新
+
+今天晚上我又去中国大陆苹果官网翻了一遍。[红色系列配件页](https://www.apple.com.cn/shop/accessories/all/red)已经能打开，四款都挂在上面，标价我对照商品页对过，跟配件页写的一样。
+
+[HomePod mini 2 红色](https://www.apple.com.cn/shop/buy-homepod/homepod-mini/ml5m4ch/a) 好认，1099 元，型号 ML5M4CH/A。[AirTag 配精织斜纹钥匙扣红色](https://www.apple.com.cn/shop/product/mlfm4ch/a) 499 元，商品页写明限购 2 件，型号 MLFM4CH/A。[AirPods Pro 3 配腕带红色](https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3-red) 要 2049 元，也是限购 2 件，型号 ML614CH/A。
+
+翻到 [AirPods Max 2](https://www.apple.com.cn/shop/buy-airpods/airpods-max-2/mku14ch/a) 的时候愣了一下。页上标 3999 元，型号 MKU14CH/A，可标题还写着「购买 AirPods Max 2 - 银色」。商品图文件名却是 airpods-max-finish-select-202611-red，而且它就出现在红色系列配件页上。标题我按页面原样抄，没自己改口。
+
+手表不在那张配件列表里，得去 Series 12 的购买页才找得到。原色钛金属表壳，配运动型表带红色，GPS + 蜂窝网络：[42 毫米 5799 元](https://www.apple.com.cn/shop/buy-watch/apple-watch/42mm-cellular-natural-(red)-titanium-red-sport-band)，[46 毫米 6199 元](https://www.apple.com.cn/shop/buy-watch/apple-watch/46mm-cellular-natural-(red)-titanium-red-sport-band)。两页标题都写了是红色表带。
+
+Apple Pay 捐 5 美元算不算大陆这边，我还是没见到说法。英文新闻稿写了，中国区新闻室没有对应说明。窗口写到 12 月 4 日那句还在，只是适不适用于这边，先别当成已经能捐。
