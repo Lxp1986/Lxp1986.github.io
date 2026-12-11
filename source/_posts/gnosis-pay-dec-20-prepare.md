@@ -1,5 +1,5 @@
 ---
-title: 我想确认 Gnosis Pay 是不是真按正式通知停卡，打开页面还是 12 月 20 日 23:59 UTC 那句
+title: Gnosis Pay 12 月 20 日停卡前要准备什么：正式通知与 How to prepare 清单对照
 date: 2026-12-08 23:09:12
 updated: 2026-12-08 23:09:12
 permalink: posts/2026/12/08/gnosis-pay-dec-20-prepare/

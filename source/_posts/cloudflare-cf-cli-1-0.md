@@ -1,5 +1,5 @@
 ---
-title: 我想确认 Cloudflare 是不是把 cf 标成 1.0 了，打开 changelog 还是 December 8 那句 generally available
+title: Cloudflare 12 月 8 日把 cf 标成 1.0 GA，我在这台机装了 1.0.0，版本对得上，cli search 也能跑
 date: 2026-12-09 23:20:00
 updated: 2026-12-09 23:20:00
 permalink: posts/2026/12/09/cloudflare-cf-cli-1-0/

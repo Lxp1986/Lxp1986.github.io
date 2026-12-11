@@ -1,5 +1,5 @@
 ---
-title: 我想确认柏林是不是真开了欧洲首个 Apple Developer Center，打开英国新闻室还是 12 月 8 日那篇
+title: 找欧洲首个 Apple Developer Center 的新闻稿：美国归档翻不到，英国和德国新闻室都在
 date: 2026-12-10 23:20:00
 updated: 2026-12-10 23:20:00
 permalink: posts/2026/12/10/apple-berlin-developer-center/
