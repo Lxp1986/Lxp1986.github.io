@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到 | 三色风</title><meta name="author" content="Levi"><meta name="copyright" content="Levi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1c1210"><meta name="description" content="1Password 官方博客日期写成 2026-11-25，通报一名员工的企业 GitHub 账号被盗，攻击者借此向后台推送恶意代码，并拷走一部分用户的姓名、邮箱等账户管理数据。官方称密码库、保护密钥、账户密码和 Secret Key 均未受影响，应用和服务正常，用户不必在账户里更新任何东西，但需小心钓鱼。BleepingComputer 与 TechCrunch 同日转述了这篇公告。我没有登录或">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到">
+<meta property="og:url" content="https://www.lxpyll.top/posts/2026/11/26/1password-nov-2026-security-incident/">
+<meta property="og:site_name" content="三色风">
+<meta property="og:description" content="1Password 官方博客日期写成 2026-11-25，通报一名员工的企业 GitHub 账号被盗，攻击者借此向后台推送恶意代码，并拷走一部分用户的姓名、邮箱等账户管理数据。官方称密码库、保护密钥、账户密码和 Secret Key 均未受影响，应用和服务正常，用户不必在账户里更新任何东西，但需小心钓鱼。BleepingComputer 与 TechCrunch 同日转述了这篇公告。我没有登录或">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.lxpyll.top/img/1password-nov2026-cover.png">
+<meta property="article:published_time" content="2026-11-26T15:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T15:30:00.000Z">
+<meta property="article:author" content="Levi">
+<meta property="article:tag" content="1Password">
+<meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="安全">
+<meta property="article:tag" content="软件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.lxpyll.top/img/og.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到",
+  "url": "https://www.lxpyll.top/posts/2026/11/26/1password-nov-2026-security-incident/",
+  "image": "https://www.lxpyll.top/img/1password-nov2026-cover.png",
+  "datePublished": "2026-11-26T15:30:00.000Z",
+  "dateModified": "2026-11-26T15:30:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Levi",
+      "url": "https://www.lxpyll.top"
+    }
+  ],
+  "description": "1Password 官方博客日期写成 2026-11-25，通报一名员工的企业 GitHub 账号被盗，攻击者借此向后台推送恶意代码，并拷走一部分用户的姓名、邮箱等账户管理数据。官方称密码库、保护密钥、账户密码和 Secret Key 均未受影响，应用和服务正常，用户不必在账户里更新任何东西，但需小心钓鱼。BleepingComputer 与 TechCrunch 同日转述了这篇公告。我没有登录或操作任何 1Password 账户，下面只是把公开写出来的东西理一遍。"
+}</script><link rel="shortcut icon" href="/img/levi-avatar.svg?v=smile-glass2"><link rel="canonical" href="https://www.lxpyll.top/posts/2026/11/26/1password-nov-2026-security-incident/"><link rel="alternate" type="application/atom+xml" title="三色风 RSS" href="https://www.lxpyll.top/atom.xml"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":2,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-78CVHQTCM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-78CVHQTCM7')</script><script>document.documentElement.setAttribute('data-theme','dark')</script><link rel="stylesheet" href="/css/custom.css?v=20260921-avatar-glass2"><meta name="msvalidate.01" content="C77AD03ECD54E088B341BF1F23909B07"><meta name="generator" content="Hexo 8.1.2"></head><body><a class="skip-link" href="#content-inner">跳到主要内容</a><div class="bg-animation" id="web_bg" style="background-color: #fff4ea;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus" aria-hidden="true" inert="inert"><div class="avatar-img text-center"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">106</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">292</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">三色风</span></a><a class="nav-page-title" href="/"><span class="site-name">1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><button class="site-page social-icon search" type="button" aria-label="搜索"><i class="fas fa-search fa-fw"></i><span> 搜索</span></button></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><button id="toggle-menu" type="button" aria-label="打开导航菜单" aria-controls="sidebar-menus" aria-expanded="false"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></button></div></nav></header><main class="layout" id="content-inner" tabindex="-1"><div id="post"><div id="post-info"><h1 class="post-title">1Password 昨天通报安全事件：员工企业 GitHub 账号被盗，官方称密码库没被动到</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-26T15:30:00.000Z" title="发表于 2026-11-26 23:30:00">2026-11-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T15:30:00.000Z" title="更新于 2026-11-26 23:30:00">2026-11-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%80%E5%8F%91%E8%BF%90%E7%BB%B4/">开发运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span class="waline-pageview-count" data-path="/posts/2026/11/26/1password-nov-2026-security-incident/"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/2026/11/26/1password-nov-2026-security-incident/#post-comment"><span class="waline-comment-count" data-path="/posts/2026/11/26/1password-nov-2026-security-incident/"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><article class="container post-content" id="article-container"><p>昨天刷到 1Password 的安全通报，标题长得离谱，就是一整句：<a target="_blank" rel="noopener" href="https://1password.com/blog/update-on-nov-2026-security-incident">Update on a security incident involving 1Password’s backend systems. Customer vaults were not affected and all vault contents remain secure.</a> 页面日期 November 25, 2026，元数据里的 <code>article:published_time</code> 是 2026-11-25T00:00:00.000Z，折成新加坡时间 08:00。整整齐齐的零点，明显是占位，我就只认日期。</p>
+<p>别家当天就跟了，我顺手都翻了。<a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/25/1password-said-hackers-broke-into-its-internal-systems-but-customer-passwords-are-safe/">TechCrunch</a> 标 10:49 AM PST · November 25, 2026，折成新加坡时间是 11 月 26 日 02:49。<a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/">BleepingComputer</a> 写 November 25, 2026，04:33 PM，没标时区，我就不折了。1Password 社区里员工发的那份是 2026-11-25T17:33:26.000Z，也就是新加坡时间 11 月 26 日 01:33。</p>
+<p>说清楚，我没登录也没碰任何 1Password 账户，纯粹是翻公开资料。人数、入侵途径官方没说，我也不瞎补。</p>
+<p><img src="/img/1password-nov2026-cover.png" alt="示意图：1Password 通报事件"></p>
+<p><small>示意图，根据官方通报画的，不是截图。</small></p>
+<h2 id="怎么出的事"><a href="#怎么出的事" class="headerlink" title="怎么出的事"></a>怎么出的事</h2><p>11 月 19 日他们开始查，发现有人可能拿到了一名员工的企业 GitHub 账号。按官方的意思，攻击者拿这个号看了源码，往后台服务里塞了恶意代码，顺手下了一批客户的管理数据，也就是登录用的姓名邮箱，外加官方叫 non-secret 的内部账户元数据。密码库那边他们就一句话：没碰过，也没对攻击者开放。</p>
+<p>BleepingComputer 和 TechCrunch 讲的差不多。TechCrunch 多写了一句，员工那个号怎么丢的目前不清楚，1Password 发言人当时没回。这块就是空白，别脑补。</p>
+<h2 id="拷走了什么，没动什么"><a href="#拷走了什么，没动什么" class="headerlink" title="拷走了什么，没动什么"></a>拷走了什么，没动什么</h2><p>被下载的是「一部分用户」（a subset of our users）的账户记录：姓名邮箱，账户和用户标识符，账户创建时间和上次登录时间，公钥（官方说本来就公开），Secure Remote Password 协议参数（官方说拿去也登录不了），某些邀请、开通、账户恢复邮件链接里的 token，还有版本号、文件数字标识符这类内部元数据。「一部分」到底几个人？没说。TechCrunch 问了也没答，通没通知也没讲。</p>
+<p>邮件链接里那个 token 我挺在意的。官方为它单独写了一段，大意是：它出现在开通邀请或账户恢复的邮件里，开通邀请点名是 SCIM Bridge 或 Hosted Provisioning 用的。光有 token 进不去，还得走 SSO，或者输发到注册邮箱的六位验证码。卡在这个状态的人很少，已经单独通知了。验证码也顺手从六位数字改成十位字母数字，按原话，这样暴力猜 practically impossible。</p>
+<p>私有仓库的源码也被拷了，CI&#x2F;CD 系统也进去过，里面有产品运行要用的基础设施密钥。官方的口径是源码不算客户数据，里面没有用户密钥，凭证已经开始全面轮换，服务、可用性、产品安全都不受影响。</p>
+<p>没动的部分官方点了名：密码库和里面的条目，保护密码库的密钥，账户恢复密钥，应用和浏览器扩展。账户密码和 Secret Key 他们本来就不存。应用和服务照常运行，用户不用去账户里改东西。</p>
+<p>另外两家的说法能对上一大半。BleepingComputer 列的被拷资料和官方一致，也写了密码库、保护密钥没破。TechCrunch 确认了姓名、登录邮箱、账户创建和上次登录时间被拿，密码库 at no point 对攻击者开放。SRP 参数、邀请 token、CI&#x2F;CD 这几条 TechCrunch 没逐条写，我只照官方原文记，不算三家都核对过。</p>
+<p><img src="/img/1password-nov2026-scope.png" alt="示意图：被拷资料与未受影响范围"></p>
+<p><small>示意图，同样根据官方通报整理，不是后台截图。</small></p>
+<h2 id="官方干了啥，让你注意啥"><a href="#官方干了啥，让你注意啥" class="headerlink" title="官方干了啥，让你注意啥"></a>官方干了啥，让你注意啥</h2><p>被盗的 GitHub 账号禁了，被盗 token 吊销了，攻击者建的访问清掉了，所有可能暴露的内部凭证轮换或吊销，内部 GitHub、CI&#x2F;CD、终端的控制收紧，还加了针对这类攻击的检测。官方说没发现有人拿开通 token 去接管账户，也请了独立的网络安全专家来核验。结尾留了句话，之后要更正就改这篇。</p>
+<p>给用户的提醒挺朴素。自称 1Password、讲邀请或账户恢复的陌生邮件、短信、电话，先别信。1Password 不会找你要账户密码或 Secret Key，这俩只该输在官方应用或官网里，而且得自己打开应用、自己敲网址。Secret Key 只有新设备、新浏览器第一次登录才要。觉得可疑就发 <a href="mailto:&#x73;&#117;&#x70;&#x70;&#x6f;&#x72;&#x74;&#64;&#x31;&#x70;&#x61;&#115;&#x73;&#119;&#111;&#x72;&#x64;&#x2e;&#x63;&#x6f;&#x6d;">support@1password.com</a>。</p>
+<p>BleepingComputer 还提了一嘴，姓名和邮箱落到别人手里，可能被拿去精准钓鱼。这是他们的判断，官方没说已经有后续攻击，不过官方自己也把钓鱼放在了提醒第一条。</p>
+<p>这篇就是记一下公开写出来的范围和建议，不是叫你继续用，也不是叫你换主密码。要看最新的去看<a target="_blank" rel="noopener" href="https://1password.com/blog/update-on-nov-2026-security-incident">官方通报</a>，他们后面改了就以那边为准。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top">Levi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top/posts/2026/11/26/1password-nov-2026-security-incident/">https://www.lxpyll.top/posts/2026/11/26/1password-nov-2026-security-incident/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.lxpyll.top" target="_blank">三色风</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/1Password/">1Password</a><a class="post-meta__tags" href="/tags/%E5%AE%89%E5%85%A8/">安全</a><a class="post-meta__tags" href="/tags/%E8%BD%AF%E4%BB%B6/">软件</a><a class="post-meta__tags" href="/tags/GitHub/">GitHub</a></div><div class="post-share"><div class="social-share" data-image="/img/1password-nov2026-cover.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat-reward-qr.jpg" alt="微信支付"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay-reward-qr.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/2026/11/27/systemd-263-rc1-manifest/" title="系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest"><img class="cover" src="/img/systemd-263-rc1-manifest-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest</div></div><div class="info-2"><div class="info-item-1">systemd 官方 GitHub 今天挂出了预发布标签 v263-rc1。接口里 published_at 是 2026-11-27T10:11:24Z，折成新加坡时间 18:11。注解标签指向的提交是 1802ecac737db650de07d2f8a70a186349aac49a，打标签的是 Luca Boccassi，时间 2026-11-27...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/25/uv-0-13-10-lock-validation/" title="官方 uv 0.13.10 会写出锁文件为什么过期，我拿 0.13.9 对着跑了一遍"><img class="cover" src="/img/uv-01310-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">官方 uv 0.13.10 会写出锁文件为什么过期，我拿 0.13.9 对着跑了一遍</div></div><div class="info-2"><div class="info-item-1">uv 0.13.10 的 GitHub 发布页 把发行说明写成 Released on 2026-11-24。接口里的 published_at 是 2026-11-24T21:15:44Z，换成北京时间是 2026-11-25 05:15。这台机器上原先就有 /usr/local/bin/uv，版本是 0.13.8，我没动它，也没有执行官方文档里的 ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/2026/12/07/teamviewer-tv-2026-1017/" title="TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端"><img class="cover" src="/img/teamviewer-tv-2026-1017-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="info-item-2">TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端</div></div><div class="info-2"><div class="info-item-1">今晚打开 TeamViewer 的 TV-2026-1017，想确认它是不是还挂着。Issue Date、Last Update 都写 Dec 7, 2026，CVE 是 CVE-2026-125690，CVSS 3.1 给到 10.0。公告列表 顶上也是这一条。我刷新过一次，日期没变。BleepingComputer 和 The Hacker New...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/21/gpgme-cve-2026-129975-dsa-6646/" title="这台 Debian 的 libgpgme 还是 1.24.2-3，DSA-6646-1 今天凌晨已经放出修补"><img class="cover" src="/img/gpgme-dsa6646-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-21</div><div class="info-item-2">这台 Debian 的 libgpgme 还是 1.24.2-3，DSA-6646-1 今天凌晨已经放出修补</div></div><div class="info-2"><div class="info-item-1">先把两份官方时间换算清楚。GnuPG 的 gnupg-announce 公告 标的是 Fri Nov 20 19:01:51 CET 2026，换成新加坡时间是 2026-11-21 02:01。Debian 的 DSA-6646-1 邮件头是 Fri, 20 Nov 2026 21:36:59 +0000，换成新加坡时间是 2026-11-21 05...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/06/voxl-web-remote-desktop/" title="浏览器里看远程桌面，延迟压到十几毫秒：Rust 开源项目 voxl"><img class="cover" src="/img/voxl-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-06</div><div class="info-item-2">浏览器里看远程桌面，延迟压到十几毫秒：Rust 开源项目 voxl</div></div><div class="info-2"><div class="info-item-1">远程桌面打开网页就能看——听着普通，但大多数方案要么糊成幻灯片，要么得装客户端。 tembo&#x2F;voxl 换了条路：画面用 H.264，走 一条 WebSocket，浏览器端用 WebCodecs 解。Linux（X11 &#x2F; Xvfb）、macOS、Windows 都能当被控端。截至 11 月 6 日晚仓库约 1.3k star、67...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/11/apple-security-updates-27-2-1/" title="系统更新先别划掉：Apple 11 月 9 日补了 iMessage 群聊和蓝牙配对"><img class="cover" src="/img/apple-security-2721-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-11</div><div class="info-item-2">系统更新先别划掉：Apple 11 月 9 日补了 iMessage 群聊和蓝牙配对</div></div><div class="info-2"><div class="info-item-1">Apple 在 2026-11-09 又推了一轮小版本更新。清单在官方的 Apple 安全更新列表里，这份列表页的发布日期是 2026-11-10。当前大版本写成：iOS &#x2F; iPadOS 27.2.1、macOS 27.2.1（Golden Gate），同一天还给没升上去的系统补了 iOS &#x2F; iPadOS 26.7.3、iOS ...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/18/needrestart-cve-2026-124757-usn-9151/" title="VPS 先看装没装 needrestart：Ubuntu 今天发了补丁，这台 Debian 13 本身没装"><img class="cover" src="/img/needrestart-usn9151-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-18</div><div class="info-item-2">VPS 先看装没装 needrestart：Ubuntu 今天发了补丁，这台 Debian 13 本身没装</div></div><div class="info-2"><div class="info-item-1">Ubuntu 今天挂出了安全公告 USN-9151-1，标题是 needrestart vulnerability，发布日期写的是 2026-11-18。对应编号是 CVE-2026-124757。Ubuntu 这条 CVE 页的公布日期是 11 月 17 日，最后更新是 11 月 18 日。 公开说明更早出现在 oss-security。Armaan...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/20/ios-27-3-public-beta-2/" title="苹果昨天把 iOS 27.3 测试版换成了 24C5049f，公众测试第二轮也到了"><img class="cover" src="/img/ios-273-pb2-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-20</div><div class="info-item-2">苹果昨天把 iOS 27.3 测试版换成了 24C5049f，公众测试第二轮也到了</div></div><div class="info-2"><div class="info-item-1">今天再打开 Apple 开发者发布列表，最上面两条还是昨天挂上去的：iOS 27.3 beta 2 v2，还有一条 iPadOS 27.3 beta 2 v2。构建号都是 24C5049f，日期写着 November 19, 2026。点进 iOS 那条 和 iPadOS 那条 看，页上几乎就这三样：标题、构建号、日期。功能说明没有。 我自己的 iPh...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Levi</div><div class="author-info-description">三色风，记录生活与热爱</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">106</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">292</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Lxp1986"><i class="fab fa-github"></i><span>访问 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Lxp1986" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #b85c38;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客，持续更新中。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E5%87%BA%E7%9A%84%E4%BA%8B"><span class="toc-number">1.</span> <span class="toc-text">怎么出的事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%B7%E8%B5%B0%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E6%B2%A1%E5%8A%A8%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">拷走了什么，没动什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%98%E6%96%B9%E5%B9%B2%E4%BA%86%E5%95%A5%EF%BC%8C%E8%AE%A9%E4%BD%A0%E6%B3%A8%E6%84%8F%E5%95%A5"><span class="toc-number">3.</span> <span class="toc-text">官方干了啥，让你注意啥</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/11/github-cli-2-107-0-sha256-repo/" title="本机 gh 还是 2.103.0，侧装 2.107.0 后 repo create 才出现 --hash-algorithm sha256"><img src="/img/github-cli-2-107-0-sha256-repo-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="本机 gh 还是 2.103.0，侧装 2.107.0 后 repo create 才出现 --hash-algorithm sha256"/></a><div class="content"><a class="title" href="/posts/2026/12/11/github-cli-2-107-0-sha256-repo/" title="本机 gh 还是 2.103.0，侧装 2.107.0 后 repo create 才出现 --hash-algorithm sha256">本机 gh 还是 2.103.0，侧装 2.107.0 后 repo create 才出现 --hash-algorithm sha256</a><time datetime="2026-12-11T15:20:00.000Z" title="发表于 2026-12-11 23:20:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/10/apple-berlin-developer-center/" title="找欧洲首个 Apple Developer Center 的新闻稿：美国归档翻不到，英国和德国新闻室都在"><img src="/img/apple-berlin-developer-center-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="找欧洲首个 Apple Developer Center 的新闻稿：美国归档翻不到，英国和德国新闻室都在"/></a><div class="content"><a class="title" href="/posts/2026/12/10/apple-berlin-developer-center/" title="找欧洲首个 Apple Developer Center 的新闻稿：美国归档翻不到，英国和德国新闻室都在">找欧洲首个 Apple Developer Center 的新闻稿：美国归档翻不到，英国和德国新闻室都在</a><time datetime="2026-12-10T15:20:00.000Z" title="发表于 2026-12-10 23:20:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/09/cloudflare-cf-cli-1-0/" title="Cloudflare 12 月 8 日把 cf 标成 1.0 GA，我在这台机装了 1.0.0，版本对得上，cli search 也能跑"><img src="/img/cloudflare-cf-cli-1-0-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Cloudflare 12 月 8 日把 cf 标成 1.0 GA，我在这台机装了 1.0.0，版本对得上，cli search 也能跑"/></a><div class="content"><a class="title" href="/posts/2026/12/09/cloudflare-cf-cli-1-0/" title="Cloudflare 12 月 8 日把 cf 标成 1.0 GA，我在这台机装了 1.0.0，版本对得上，cli search 也能跑">Cloudflare 12 月 8 日把 cf 标成 1.0 GA，我在这台机装了 1.0.0，版本对得上，cli search 也能跑</a><time datetime="2026-12-09T15:20:00.000Z" title="发表于 2026-12-09 23:20:00">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/08/gnosis-pay-dec-20-prepare/" title="Gnosis Pay 12 月 20 日停卡前要准备什么：正式通知与 How to prepare 清单对照"><img src="/img/gnosis-pay-dec-20-prepare-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Gnosis Pay 12 月 20 日停卡前要准备什么：正式通知与 How to prepare 清单对照"/></a><div class="content"><a class="title" href="/posts/2026/12/08/gnosis-pay-dec-20-prepare/" title="Gnosis Pay 12 月 20 日停卡前要准备什么：正式通知与 How to prepare 清单对照">Gnosis Pay 12 月 20 日停卡前要准备什么：正式通知与 How to prepare 清单对照</a><time datetime="2026-12-08T15:09:12.000Z" title="发表于 2026-12-08 23:09:12">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/07/teamviewer-tv-2026-1017/" title="TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端"><img src="/img/teamviewer-tv-2026-1017-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端"/></a><div class="content"><a class="title" href="/posts/2026/12/07/teamviewer-tv-2026-1017/" title="TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端">TeamViewer 今天挂了 CVSS 10.0 的 TV-2026-1017，我对照官方表抄了一遍，桌面端是 15.84.7，这台机没装客户端</a><time datetime="2026-12-07T15:20:00.000Z" title="发表于 2026-12-07 23:20:00">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Levi</span></div><div class="footer_custom_text">三色风 | Levi</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"lang":"zh-CN","login":"enable","search":false,"imageUploader":false,"requiredMeta":["nick","mail"],"wordLimit":[2,1000],"pageSize":10,"locale":{"placeholder":"不用登录，填昵称和邮箱就能发。邮箱不会公开。"}}
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://comment.lxpyll.top',
+      pageview: true,
+      dark: 'html[data-theme="dark"]',
+      comment: true,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !false) {
+    if (false) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script src="/js/site-extras.js?v=20260921" defer></script><script async data-pjax src="https://cn.vercount.one/js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入关键词搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
