@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来 | 三色风</title><meta name="author" content="Levi"><meta name="copyright" content="Levi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1c1210"><meta name="description" content="Bitcoin Core 维护者 fanquake 在 2026-12-14 的 bitcoindev 邮件里放出 32.2rc1 候选版。本文在 Debian 13 上下载 x86_64-linux-gnu 包，先用 SHA256SUMS 校验，再从 bitcoin-core&#x2F;guix.sigs 的 builder-keys 导入公钥，gpg --verify 得到 10 个 Good sign">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来">
+<meta property="og:url" content="https://www.lxpyll.top/posts/2026/12/15/bitcoin-core-32-2rc1-verify/">
+<meta property="og:site_name" content="三色风">
+<meta property="og:description" content="Bitcoin Core 维护者 fanquake 在 2026-12-14 的 bitcoindev 邮件里放出 32.2rc1 候选版。本文在 Debian 13 上下载 x86_64-linux-gnu 包，先用 SHA256SUMS 校验，再从 bitcoin-core&#x2F;guix.sigs 的 builder-keys 导入公钥，gpg --verify 得到 10 个 Good sign">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.lxpyll.top/img/bitcoin-core-32-2rc1-verify-cover.png">
+<meta property="article:published_time" content="2026-12-15T15:20:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T15:20:00.000Z">
+<meta property="article:author" content="Levi">
+<meta property="article:tag" content="Bitcoin Core">
+<meta property="article:tag" content="GPG">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="教程">
+<meta property="article:tag" content="校验">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.lxpyll.top/img/og.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来",
+  "url": "https://www.lxpyll.top/posts/2026/12/15/bitcoin-core-32-2rc1-verify/",
+  "image": "https://www.lxpyll.top/img/bitcoin-core-32-2rc1-verify-cover.png",
+  "datePublished": "2026-12-15T15:20:00.000Z",
+  "dateModified": "2026-12-15T15:20:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Levi",
+      "url": "https://www.lxpyll.top"
+    }
+  ],
+  "description": "Bitcoin Core 维护者 fanquake 在 2026-12-14 的 bitcoindev 邮件里放出 32.2rc1 候选版。本文在 Debian 13 上下载 x86_64-linux-gnu 包，先用 SHA256SUMS 校验，再从 bitcoin-core/guix.sigs 的 builder-keys 导入公钥，gpg --verify 得到 10 个 Good signature；随后解包，用独立数据目录跑 regtest，挖 101 个测试块后停止。候选版是测试版本，本文只记录校验和启动过程，不涉及任何投资判断。"
+}</script><link rel="shortcut icon" href="/img/levi-avatar.svg?v=smile-glass2"><link rel="canonical" href="https://www.lxpyll.top/posts/2026/12/15/bitcoin-core-32-2rc1-verify/"><link rel="alternate" type="application/atom+xml" title="三色风 RSS" href="https://www.lxpyll.top/atom.xml"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":2,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-78CVHQTCM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-78CVHQTCM7')</script><script>document.documentElement.setAttribute('data-theme','dark')</script><link rel="stylesheet" href="/css/custom.css?v=20260921-avatar-glass2"><meta name="msvalidate.01" content="C77AD03ECD54E088B341BF1F23909B07"><meta name="generator" content="Hexo 8.1.2"></head><body><a class="skip-link" href="#content-inner">跳到主要内容</a><div class="bg-animation" id="web_bg" style="background-color: #fff4ea;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus" aria-hidden="true" inert="inert"><div class="avatar-img text-center"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">301</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">三色风</span></a><a class="nav-page-title" href="/"><span class="site-name">Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><button class="site-page social-icon search" type="button" aria-label="搜索"><i class="fas fa-search fa-fw"></i><span> 搜索</span></button></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><button id="toggle-menu" type="button" aria-label="打开导航菜单" aria-controls="sidebar-menus" aria-expanded="false"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></button></div></nav></header><main class="layout" id="content-inner" tabindex="-1"><div id="post"><div id="post-info"><h1 class="post-title">Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-15T15:20:00.000Z" title="发表于 2026-12-15 23:20:00">2026-12-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-15T15:20:00.000Z" title="更新于 2026-12-15 23:20:00">2026-12-15</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%80%E5%8F%91%E8%BF%90%E7%BB%B4/">开发运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span class="waline-pageview-count" data-path="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/#post-comment"><span class="waline-comment-count" data-path="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><article class="container post-content" id="article-container"><p>bitcoindev 邮件列表 12 月 14 日有一封 fanquake 发的 <a target="_blank" rel="noopener" href="https://www.mail-archive.com/bitcoindev@googlegroups.com/msg02098.html">Bitcoin Core 32.2rc1 release candidate is available</a>，落款 Mon, 14 Dec 2026 02:26:23 -0800，也就是新加坡时间当天下午 18:26。我本来只是想看看 32.2 出了没有，结果看到的是候选版。邮件最后一句写着 Release candidates are test versions for releases. 没有严重问题才会打成 v32.2。</p>
+<p>今晚 bitcoincore.org 下载页上 Latest version 还写着 32.1，<code>/bin/bitcoin-core-32.2/</code> 里也只有 <code>test.rc1/</code> 一个目录。那就不当升级来做，下载、验签，再用 regtest 把它跑起来看看。</p>
+<p><img src="/img/bitcoin-core-32-2rc1-verify-cover.png" alt="bitcoincore.org 上 bitcoin-core-32.2&#x2F;test.rc1 目录列表截图"></p>
+<p><small>截图来源：<a target="_blank" rel="noopener" href="https://bitcoincore.org/bin/bitcoin-core-32.2/test.rc1/">https://bitcoincore.org/bin/bitcoin-core-32.2/test.rc1/</a> ，2026-12-15 晚用无头 Chrome 截取。</small></p>
+<h2 id="先把文件拿下来"><a href="#先把文件拿下来" class="headerlink" title="先把文件拿下来"></a>先把文件拿下来</h2><p>我注意到这个目录里没有 SHA256SUMS.ots，32.1 的目录里是有的。下载三个文件：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">B=https://bitcoincore.org/bin/bitcoin-core-32.2/test.rc1</span><br><span class="line">curl -sSfLO $B/SHA256SUMS</span><br><span class="line">curl -sSfLO $B/SHA256SUMS.asc</span><br><span class="line">curl -sSfLO $B/bitcoin-32.2rc1-x86_64-linux-gnu.tar.gz</span><br></pre></td></tr></table></figure>
+
+<p>Linux 包 93,889,222 字节。<code>sha256sum -c --ignore-missing SHA256SUMS</code> 回了一行 <code>bitcoin-32.2rc1-x86_64-linux-gnu.tar.gz: OK</code>。要加 <code>--ignore-missing</code>，不然清单里其他平台的文件都会报找不到。不过哈希对上，只说明包和清单一致；清单是不是构建者签的，得靠 .asc。</p>
+<h2 id="空钥匙串验签"><a href="#空钥匙串验签" class="headerlink" title="空钥匙串验签"></a>空钥匙串验签</h2><p>公钥我不想混进默认钥匙串，就单独指了一个目录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">export GNUPGHOME=$PWD/gnupg</span><br><span class="line">mkdir -p -m 700 $GNUPGHOME</span><br><span class="line">gpg --verify SHA256SUMS.asc SHA256SUMS</span><br></pre></td></tr></table></figure>
+
+<p>gpg 列出 10 个签名，每个后面都是 <code>Can&#39;t check signature: No public key</code>。签名日期在 12 月 11 日到 13 日之间（按 gpg 显示的 +08），服务器上文件时间是 14-Dec-2026，签名比上传早一点，应该是先签好再放上去。</p>
+<h2 id="导入-builder-keys-再验"><a href="#导入-builder-keys-再验" class="headerlink" title="导入 builder-keys 再验"></a>导入 builder-keys 再验</h2><p>源码里的 <a target="_blank" rel="noopener" href="https://github.com/bitcoin/bitcoin/blob/v32.2rc1/contrib/verify-binaries/README.md">contrib&#x2F;verify-binaries&#x2F;README.md</a> 说，v22.0 以后的发布由多个公钥签名，公钥在 <a target="_blank" rel="noopener" href="https://github.com/bitcoin-core/guix.sigs/">bitcoin-core&#x2F;guix.sigs</a> 的 builder-keys 里，信哪几把由下载的人自己挑。我没挑，整个克隆下来全导进去了：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git clone --depth 1 https://github.com/bitcoin-core/guix.sigs.git</span><br><span class="line">for k in guix.sigs/builder-keys/*.gpg; do gpg --import &quot;$k&quot;; done</span><br><span class="line">gpg --verify SHA256SUMS.asc SHA256SUMS</span><br></pre></td></tr></table></figure>
+
+<p>这回 10 个都是 <code>Good signature</code>，退出码 0。签的人是 Ava Chow、Ben Carman、Emzy、fanquake、guggero、hebasto、m3dwards、pinheadmz、sedited 和 sipsorcery。</p>
+<p>每条 Good signature 底下都跟一句 WARNING，说 User ID 没有被可信签名认证。第一次看到会以为哪里没过，其实是 GnuPG 在提醒我没给这些钥匙设信任，签名本身是好的。</p>
+<p>数公钥的时候卡了一下。builder-keys 里 41 个 .gpg，<code>gpg --list-keys</code> 数出来 40 个主公钥。逐个看指纹，<code>TheCharlatan.gpg</code> 和 <code>sedited.gpg</code> 是同一把，都是 <code>A8FC 55F3 ... 3052 24CB</code>。另外，签名不一定用主钥匙。Emzy 那条用的是子钥匙 <code>637D B1E2 ... 07DA 627C</code>，主指纹却是 <code>9EDA FF80 ... D847 F8A7</code>，fanquake、sedited 也是子钥匙签的。只拿 gpg 输出里的签名钥匙 ID 去对主指纹，会对不上。</p>
+<p><img src="/img/bitcoin-core-32-2rc1-verify-steps.png" alt="示意图：校验与 regtest 启动的各步输出"></p>
+<p><small>示意图，按本机实际命令输出整理，不是终端截图。</small></p>
+<h2 id="解开，拿-regtest-跑"><a href="#解开，拿-regtest-跑" class="headerlink" title="解开，拿 regtest 跑"></a>解开，拿 regtest 跑</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tar -xzf bitcoin-32.2rc1-x86_64-linux-gnu.tar.gz</span><br><span class="line">bitcoin-32.2rc1/bin/bitcoind --version</span><br></pre></td></tr></table></figure>
+
+<p>版本行是 <code>Bitcoin Core daemon version v32.2.0rc1 bitcoind</code>。文件名写 32.2rc1，版本号写成 32.2.0rc1，多了个 0。<code>ldd</code> 看了一下，没有缺库。</p>
+<p>regtest 是本地测试链，不连主网。我给它单独一个数据目录，监听和 DNS 种子都关掉：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">bin/bitcoind -regtest -datadir=./regtest-data -daemon -listen=0 -dnsseed=0</span><br><span class="line">bin/bitcoin-cli -regtest -datadir=./regtest-data getnetworkinfo</span><br><span class="line">bin/bitcoin-cli -regtest -datadir=./regtest-data getblockchaininfo</span><br></pre></td></tr></table></figure>
+
+<p>getnetworkinfo 返回 <code>&quot;version&quot;: 320200</code>、<code>&quot;subversion&quot;: &quot;/Satoshi:32.2.0/&quot;</code>，这里反而看不到 rc1，connections 为 0。链是 regtest，起始 0 块。</p>
+<p>然后 <code>createwallet test</code> 建了个测试钱包，取一个 bcrt1 开头的地址，<code>generatetoaddress 101</code> 挖了 101 块。区块数变成 101，<code>getbalance</code> 是 <code>50.00000000</code>。这 50 个是测试币，第一个块的奖励要等 100 块以后才算成熟。最后 <code>stop</code>，再用 pgrep 看了一眼，bitcoind 已经不在了。数据目录一共 18M。</p>
+<h2 id="发布说明里的一句"><a href="#发布说明里的一句" class="headerlink" title="发布说明里的一句"></a>发布说明里的一句</h2><p><a target="_blank" rel="noopener" href="https://github.com/bitcoin/bitcoin/blob/v32.2rc1/doc/release-notes.md">32.2rc1 发布说明</a>里跟钱包有关的只有一条：32.1 加了 PSBTv2 支持以后，不支持 PSBTv2 的外部签名软件就不能再用了。通过 <code>-signer=&lt;cmd&gt;</code> 接外部签名的要注意，HWI 至少要 2.1.0。其他条目多半是网络、测试和构建上的修补。</p>
+<p>我没有碰主网，也没有动机器上别的东西，这台 Debian 本来就没装 Bitcoin Core。官方的 verify.py 也没用，签名是手动拿 gpg 验的。候选版是测试版本，正式版出来之前要不要试，各人自己判断。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top">Levi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top/posts/2026/12/15/bitcoin-core-32-2rc1-verify/">https://www.lxpyll.top/posts/2026/12/15/bitcoin-core-32-2rc1-verify/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.lxpyll.top" target="_blank">三色风</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%99%E7%A8%8B/">教程</a><a class="post-meta__tags" href="/tags/Linux/">Linux</a><a class="post-meta__tags" href="/tags/Bitcoin-Core/">Bitcoin Core</a><a class="post-meta__tags" href="/tags/GPG/">GPG</a><a class="post-meta__tags" href="/tags/%E6%A0%A1%E9%AA%8C/">校验</a></div><div class="post-share"><div class="social-share" data-image="/img/bitcoin-core-32-2rc1-verify-cover.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat-reward-qr.jpg" alt="微信支付"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay-reward-qr.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/2026/12/16/solid-fees-overview-dec-16/" title="Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299"><img class="cover" src="/img/solid-fees-overview-dec-16-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299</div></div><div class="info-2"><div class="info-item-1">本来今晚想再看一眼 1inch 那条 18 号建议，结果帮助中心搜索框里先蹦出 Solid。点进 Solid fees and limits: the complete overview，角上写着 Updated 16 December 2026。刷新一次还是这行，HTTP 200。新加坡时间大约晚上十一点。 这台 Debian 没有他们的登录态。Ap...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/14/arc-browser-sunset-dec-22/" title="Arc 浏览器 12 月 22 日停用：申请账号数据副本的最后一天是 12 月 15 日"><img class="cover" src="/img/arc-browser-sunset-dec-22-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Arc 浏览器 12 月 22 日停用：申请账号数据副本的最后一天是 12 月 15 日</div></div><div class="info-2"><div class="info-item-1">晚上翻 MacRumors 的十二月归档，看到今天 3:32 am PST 那条 Arc Browser for Mac Will Stop Working on December 22。22 号还有八天，不算特别急。点进 Arc 帮助中心的时间线，才注意到 15 号那行是加粗的：Last day to request a copy of person...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/" title="tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥"><img class="cover" src="/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥</div></div><div class="info-2"><div class="info-item-1">Lightning Labs 12 月 18 日发了 LND v0.22-beta 的发布公告。公告的说法挺重：所有节点都该升级，里面有关键修复，往后只有 v0.22 这条线继续维护，v0.21 和 v0.20 连安全修复都不给了。GitHub 上 v0.22.0-beta 的 Release 发布于 2026-12-18T17:55:54Z，北京时间...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/17/github-cli-2-108-0-expiring-auth/" title="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件"><img class="cover" src="/img/github-cli-2-108-0-expiring-auth-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件</div></div><div class="info-2"><div class="info-item-1">GitHub 官方 CLI 的 v2.108.0 发布页写着 16 Dec 21:45，换算成北京时间是 12 月 17 日凌晨 05:45。这台 Debian 上 PATH 里的 gh 还是 2.103.0（2026-10-21）。发布说明开头就是 Security：两条漏洞已修，建议尽快升到 2.108.0。后面才写到 auth login 默认改...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/05/alpine-3-25-0-minirootfs-upgrade/" title="这台机器没有 Docker，我用 Alpine 3.25.0 的 minirootfs 在 bubblewrap 里核对了包版本，又把 3.24 升到了 3.25"><img class="cover" src="/img/alpine-3-25-0-minirootfs-upgrade-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-05</div><div class="info-item-2">这台机器没有 Docker，我用 Alpine 3.25.0 的 minirootfs 在 bubblewrap 里核对了包版本，又把 3.24 升到了 3.25</div></div><div class="info-2"><div class="info-item-1">Alpine 官方在 12 月 3 日发了 3.25.0，是 v3.25 稳定系列的首发。下载页 现在也写着 Current Alpine Version 3.25.0 (Released Dec 03, 2026)。这台 Debian 13 上没有 Docker，也没有 podman。我想核对公告里那几条版本号，就下了官方 minirootfs，用 ...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/13/nodejs-24-24-0-december-security/" title="Node.js 12-09 安全包侧装记录：24.24.0 校验过了，PATH 里还是 24.22.3"><img class="cover" src="/img/nodejs-24-24-0-december-security-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-13</div><div class="info-item-2">Node.js 12-09 安全包侧装记录：24.24.0 校验过了，PATH 里还是 24.22.3</div></div><div class="info-2"><div class="info-item-1">这台 Debian 上 /usr/local/bin/node -v 打出来仍是 v24.22.3。官网 12 月 9 日那篇安全公告我今晚重新打开，HTTP 200，下载区列的补丁是 v22.24.0 &#x2F; v24.24.0 &#x2F; v26.15.0，最高严重级别写 HIGH。 24.24.0 发布页写着 2026-12-09, Ver...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/27/systemd-263-rc1-manifest/" title="系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest"><img class="cover" src="/img/systemd-263-rc1-manifest-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest</div></div><div class="info-2"><div class="info-item-1">systemd 官方 GitHub 今天挂出了预发布标签 v263-rc1。接口里 published_at 是 2026-11-27T10:11:24Z，折成新加坡时间 18:11。注解标签指向的提交是 1802ecac737db650de07d2f8a70a186349aac49a，打标签的是 Luca Boccassi，时间 2026-11-27...</div></div></div></a><a class="pagination-related" href="/posts/2026/08/16/deepseek-harness-tutorial/" title="把 DeepSeek Harness 跑起来了，安装过程记录"><img class="cover" src="/img/dsh-tutorial.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-16</div><div class="info-item-2">把 DeepSeek Harness 跑起来了，安装过程记录</div></div><div class="info-2"><div class="info-item-1">Harness 开源那天我装了一个，Windows 和 Mac 都试了一遍。过程比想的简单，把记录放这里，给还没动手的人省点时间。 环境就一个 Node.js版本要 22.19 以上，或者 24。官网下 LTS 版装上，终端里跑 node -v 能出数字就行。 安装是一行命令1npx @deepseek-ai/dsh web  第一次跑会自己下载，等几...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Levi</div><div class="author-info-description">三色风，记录生活与热爱</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">301</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Lxp1986"><i class="fab fa-github"></i><span>访问 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Lxp1986" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #b85c38;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客，持续更新中。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8A%8A%E6%96%87%E4%BB%B6%E6%8B%BF%E4%B8%8B%E6%9D%A5"><span class="toc-number">1.</span> <span class="toc-text">先把文件拿下来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A9%BA%E9%92%A5%E5%8C%99%E4%B8%B2%E9%AA%8C%E7%AD%BE"><span class="toc-number">2.</span> <span class="toc-text">空钥匙串验签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E5%85%A5-builder-keys-%E5%86%8D%E9%AA%8C"><span class="toc-number">3.</span> <span class="toc-text">导入 builder-keys 再验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%BC%80%EF%BC%8C%E6%8B%BF-regtest-%E8%B7%91"><span class="toc-number">4.</span> <span class="toc-text">解开，拿 regtest 跑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%E9%87%8C%E7%9A%84%E4%B8%80%E5%8F%A5"><span class="toc-number">5.</span> <span class="toc-text">发布说明里的一句</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/" title="tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥"><img src="/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥"/></a><div class="content"><a class="title" href="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/" title="tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥">tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥</a><time datetime="2026-12-19T15:16:09.000Z" title="发表于 2026-12-19 23:16:09">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/18/iphone-xs-max-6s-plus-obsolete/" title="过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单"><img src="/img/iphone-xs-max-6s-plus-obsolete-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单"/></a><div class="content"><a class="title" href="/posts/2026/12/18/iphone-xs-max-6s-plus-obsolete/" title="过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单">过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单</a><time datetime="2026-12-18T15:20:00.000Z" title="发表于 2026-12-18 23:20:00">2026-12-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/17/github-cli-2-108-0-expiring-auth/" title="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件"><img src="/img/github-cli-2-108-0-expiring-auth-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件"/></a><div class="content"><a class="title" href="/posts/2026/12/17/github-cli-2-108-0-expiring-auth/" title="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件">GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件</a><time datetime="2026-12-17T15:20:00.000Z" title="发表于 2026-12-17 23:20:00">2026-12-17</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/16/solid-fees-overview-dec-16/" title="Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299"><img src="/img/solid-fees-overview-dec-16-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299"/></a><div class="content"><a class="title" href="/posts/2026/12/16/solid-fees-overview-dec-16/" title="Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299">Solid 帮助中心把费率总览改到了 12 月 16 日，新户 Prime 年费已是 $299</a><time datetime="2026-12-16T15:20:00.000Z" title="发表于 2026-12-16 23:20:00">2026-12-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/" title="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来"><img src="/img/bitcoin-core-32-2rc1-verify-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来"/></a><div class="content"><a class="title" href="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/" title="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来">Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来</a><time datetime="2026-12-15T15:20:00.000Z" title="发表于 2026-12-15 23:20:00">2026-12-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Levi</span></div><div class="footer_custom_text">三色风 | Levi</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"lang":"zh-CN","login":"enable","search":false,"imageUploader":false,"requiredMeta":["nick","mail"],"wordLimit":[2,1000],"pageSize":10,"locale":{"placeholder":"不用登录，填昵称和邮箱就能发。邮箱不会公开。"}}
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://comment.lxpyll.top',
+      pageview: true,
+      dark: 'html[data-theme="dark"]',
+      comment: true,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !false) {
+    if (false) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script src="/js/site-extras.js?v=20260921" defer></script><script async data-pjax src="https://cn.vercount.one/js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入关键词搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
