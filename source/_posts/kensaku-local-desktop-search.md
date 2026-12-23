@@ -11,14 +11,14 @@ tags:
   - 本地搜索
   - macOS
 description: yjid/kensaku 是 MIT 许可的本地文件搜索，Windows / macOS / Linux 都有安装包。官方说能搜文件名，也能搜 PDF、Office 和截图里的字，自带中日韩分词和简体中文界面。最新版是 2026-11-10 凌晨放出的 1.0.17。我没装过，数字都来自官方仓库。
-cover: /img/kensaku-cover.png
+cover: /img/kensaku-cover.webp
 ---
 
 文件名想不起来、PDF 存成 `notes-final-2.pdf`、报错只活在一张截图里——这种事我太熟了。今天翻到的 [yjid/kensaku](https://github.com/yjid/kensaku) 走的就是这条：在你自己的电脑上搜文件名，也搜文件里面的字。
 
 先说清楚：我没下载、没安装、也没实际搜过，下面只整理官方 README、[CHANGELOG](https://github.com/yjid/kensaku/blob/master/CHANGELOG.md) 和 [1.0.17 发布说明](https://github.com/yjid/kensaku/releases/tag/v1.0.17)。
 
-![Kensaku 官方界面图](/img/kensaku-cover.png)
+![Kensaku 官方界面图](/img/kensaku-cover.webp)
 
 <small>图：[yjid/kensaku 仓库 assets/hero.png](https://github.com/yjid/kensaku/blob/master/assets/hero.png)，MIT 许可，只裁剪缩放并加了来源条。</small>
 

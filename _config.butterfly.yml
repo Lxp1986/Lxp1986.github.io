@@ -168,7 +168,7 @@ theme_color:
   button_hover: "#c9a227"
   text_selection: "#e8d4a8"
   link_color: "#a84832"
-  meta_color: "#7a6a58"
+  meta_color: "#b7a898"
   hr_color: "#d4b896"
   code_foreground: "#5c4a38"
   code_background: "rgba(201, 162, 39, .12)"
@@ -219,7 +219,7 @@ search:
   use: local_search
   placeholder: 输入关键词搜索文章
   local_search:
-    preload: true
+    preload: false
     top_n_per_article: 2
 
 busuanzi:
@@ -242,7 +242,7 @@ inject:
     - <script async src="https://www.googletagmanager.com/gtag/js?id=G-78CVHQTCM7"></script>
     - <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-78CVHQTCM7')</script>
     - <script>document.documentElement.setAttribute('data-theme','dark')</script>
-    - <link rel="stylesheet" href="/css/custom.css?v=20260921-avatar-glass2">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261223-audit">
     - <meta name="msvalidate.01" content="C77AD03ECD54E088B341BF1F23909B07">
   bottom:
     - <script src="/js/site-extras.js?v=20260921" defer></script>

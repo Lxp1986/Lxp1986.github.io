@@ -11,10 +11,10 @@ tags:
   - Cursor
   - 额度
 description: Claude Artifact 半价额度 10 月 15 日停、ChatGPT Pro 200 祖父额度撑到 10 月 29 日、Cursor 拆成两套用量池。数字对照 Anthropic / OpenAI / Cursor 官方说明核到 2026-10-12。
-cover: /img/ai-quota-oct-cover.png
+cover: /img/ai-quota-oct-cover.webp
 ---
 
-![三处额度节点示意：半价窗口、日历日期、两套用量池](/img/ai-quota-oct-cover.png)
+![三处额度节点示意：半价窗口、日历日期、两套用量池](/img/ai-quota-oct-cover.webp)
 
 额度这东西，平时不看。
 

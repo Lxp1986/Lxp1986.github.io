@@ -11,14 +11,14 @@ tags:
   - GPT-6
   - Codex
 description: 10 月 21 日 OpenAI 和 Google Cloud 同天发通告：GPT-6 Astra、6.1 Sol、Luna 以企业私有预览进 Model Garden，走 Marketplace 账单、可抵扣 GCP 承诺消费；Codex CLI / Desktop 也能接到 Gemini 平台。微软仍写明是主云。价目表没公开。对照两边官方通告核到当天。
-cover: /img/openai-gcp-cover.png
+cover: /img/openai-gcp-cover.webp
 ---
 
 OpenAI 今天（10 月 21 日）丢了条短通告：frontier 模型和 Codex 要进 Google Cloud 的 Model Garden。Google Cloud 那篇更啰嗦，直接点了三个型号——GPT-6 Astra、GPT-6.1 Sol、GPT-6 Luna。
 
 我去，微软还是主云。OpenAI 通告末尾原句就那么写的：*Microsoft remains OpenAI's primary cloud partner*。不是换东家，是 GCP 终于能在自家控制台里点 OpenAI 了。
 
-![OpenAI 官方通告配图](/img/openai-gcp-cover.png)
+![OpenAI 官方通告配图](/img/openai-gcp-cover.webp)
 *图片来源：OpenAI 通告页 OpenAI models are coming to Google Cloud（2026-10-21）。*
 
 ## 现在能确认的

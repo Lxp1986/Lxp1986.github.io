@@ -8,5 +8,5 @@
         - const clickTo = item.link || item.img
         li.reward-item
           a(href=url_for(clickTo) target='_blank')
-            img.post-qr-code-img(src=url_for(item.img) alt=item.text)
+            img.post-qr-code-img(src=url_for(item.img) alt=item.text loading='lazy' decoding='async')
           .post-qr-code-desc=item.text

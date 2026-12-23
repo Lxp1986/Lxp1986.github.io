@@ -11,14 +11,14 @@ tags:
   - 腾讯
   - Hugging Face
 description: 腾讯微信视觉团队在 Hugging Face 放出 WeVisOne-VL 2B/4B，基于 Qwen3-VL，加一个 960 万参数的像素解码器，不靠 SAM 就能出分割和抠图结果。
-cover: /img/wevisone-vl-cover.png
+cover: /img/wevisone-vl-cover.webp
 ---
 
 腾讯微信视觉团队 10 月 22 日在 Hugging Face 放了两个模型：WeVisOne-VL-2B 和 WeVisOne-VL-4B，Apache 2.0 许可。卖点一句话就能说完：一个 4B 的视觉语言模型，把检测、指代定位、计数、指点、OCR、分割、抠图全包了，抠图还不用外挂 SAM。
 
 我去，4B 干这么多活，第一反应是“又一个刷榜的”。翻完 README 和 benchmark 表，说实话比我预想的扎实，不过有几处水分得拎出来。
 
-![WeVisOne-VL 概览图（来源：Tencent/WeVisOne-VL GitHub 仓库）](/img/wevisone-vl-cover.png)
+![WeVisOne-VL 概览图（来源：Tencent/WeVisOne-VL GitHub 仓库）](/img/wevisone-vl-cover.webp)
 
 ## 它到底是什么
 

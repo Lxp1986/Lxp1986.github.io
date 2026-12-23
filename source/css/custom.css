@@ -1247,3 +1247,133 @@ hr.custom-hr:hover::before,
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* === 2026-12-23 站点体验与可读性修复 === */
+
+/* P0: 暗色模式下行内代码对比度修复（原 #5c4a38 在 #2c2c2c 上仅 1.66:1） */
+[data-theme="dark"] #article-container :not(pre) > code,
+[data-theme="dark"] .container :not(pre) > code {
+  color: #f5dec0;
+  background: #2c2c2c;
+  padding: 0.14em 0.42em;
+  border-radius: 4px;
+}
+
+/* P0: 文章详情页标题取消三行截断，手机端完整展示长标题 */
+#post-info .post-title {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+@media (max-width: 768px) {
+  #post-info .post-title {
+    font-size: 1.65rem;
+    line-height: 1.4;
+  }
+}
+
+/* P3: 提高文章日期、分类、评论等辅助文字亮度与对比度 */
+.article-meta-wrap,
+.article-meta-wrap a,
+.article-meta-wrap .article-meta__categories,
+.article-meta-wrap .article-meta-label,
+.article-meta-wrap time,
+#post-meta,
+#post-meta a,
+#post-meta .post-meta-label,
+#post-meta time {
+  color: #bfb09f !important;
+}
+
+.article-meta-wrap a:hover,
+#post-meta a:hover {
+  color: var(--tri-red-text) !important;
+}
+
+/* P3: 电脑端首页 Hero 展示区域收紧高度 */
+.home-hero {
+  min-height: 0;
+  margin-bottom: 1.6rem;
+}
+
+.home-hero__inner {
+  min-height: 0;
+  padding: clamp(1.25rem, 2.8vw, 1.75rem) clamp(1.4rem, 3.2vw, 2.4rem);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.home-hero__title {
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+}
+
+.home-hero__rule {
+  margin: 0.75rem 0 0.85rem;
+}
+
+.home-hero__mark {
+  width: min(100%, 220px);
+}
+
+/* P0: 手机端首页收紧 Hero 与 Logo 尺寸，使首屏可直接看到最新文章标题 */
+@media (max-width: 768px) {
+  .home-hero {
+    margin-bottom: 0.9rem;
+  }
+
+  .home-hero__inner {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .home-hero__title {
+    font-size: 2.1rem;
+  }
+
+  .home-hero__rule {
+    margin: 0.45rem 0 0.5rem;
+  }
+
+  .home-hero__subtitle {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    letter-spacing: 0.06em;
+  }
+
+  .home-hero__topics {
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    gap: 0.6rem;
+  }
+
+  .home-hero__topics span + span::before {
+    margin-right: 0.6rem;
+  }
+
+  .home-hero__mark {
+    width: 76px;
+    justify-self: end;
+  }
+
+  .home-feed__header {
+    margin-bottom: 0.6rem;
+  }
+
+  .home-feed__eyebrow {
+    margin-bottom: 0.25rem;
+  }
+
+  #recent-posts .post_cover {
+    height: 140px;
+    min-height: 140px;
+    max-height: 140px;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info {
+    padding: 0.85rem 1rem 0.95rem;
+  }
+}
