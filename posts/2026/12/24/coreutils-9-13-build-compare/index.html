@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了 | 三色风</title><meta name="author" content="Levi"><meta name="copyright" content="Levi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1c1210"><meta name="description" content="GNU coreutils 9.13 于 2026-12-23T21:39:04Z（北京时间 12 月 24 日 05:39）发布。在 Debian 13 上从源码编译 9.12 和 9.13 放在各自目录里对照：cp -i、mv -i 拒绝覆盖时退出码从 1 变成 0；printf &#39;%d\c&#39; 遇到非数字从退出 0 变成退出 1；seq 1 1e-40 1 不再无限重复；factor 分解一个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了">
+<meta property="og:url" content="https://www.lxpyll.top/posts/2026/12/24/coreutils-9-13-build-compare/">
+<meta property="og:site_name" content="三色风">
+<meta property="og:description" content="GNU coreutils 9.13 于 2026-12-23T21:39:04Z（北京时间 12 月 24 日 05:39）发布。在 Debian 13 上从源码编译 9.12 和 9.13 放在各自目录里对照：cp -i、mv -i 拒绝覆盖时退出码从 1 变成 0；printf &#39;%d\c&#39; 遇到非数字从退出 0 变成退出 1；seq 1 1e-40 1 不再无限重复；factor 分解一个">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.lxpyll.top/img/coreutils-9-13-announce-cover.png">
+<meta property="article:published_time" content="2026-12-24T15:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T15:30:00.000Z">
+<meta property="article:author" content="Levi">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="coreutils">
+<meta property="article:tag" content="命令行">
+<meta property="article:tag" content="教程">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.lxpyll.top/img/og.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了",
+  "url": "https://www.lxpyll.top/posts/2026/12/24/coreutils-9-13-build-compare/",
+  "image": "https://www.lxpyll.top/img/coreutils-9-13-announce-cover.png",
+  "datePublished": "2026-12-24T15:30:00.000Z",
+  "dateModified": "2026-12-24T15:30:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Levi",
+      "url": "https://www.lxpyll.top"
+    }
+  ],
+  "description": "GNU coreutils 9.13 于 2026-12-23T21:39:04Z（北京时间 12 月 24 日 05:39）发布。在 Debian 13 上从源码编译 9.12 和 9.13 放在各自目录里对照：cp -i、mv -i 拒绝覆盖时退出码从 1 变成 0；printf '%d\\c' 遇到非数字从退出 0 变成退出 1；seq 1 1e-40 1 不再无限重复；factor 分解一个 39 位数不再卡住。timeout 新增 -q。wc -m 统计 ASCII 文件从约 280 到 340 毫秒降到约 50 毫秒。"
+}</script><link rel="shortcut icon" href="/img/levi-avatar.svg?v=smile-glass2"><link rel="canonical" href="https://www.lxpyll.top/posts/2026/12/24/coreutils-9-13-build-compare/"><link rel="alternate" type="application/atom+xml" title="三色风 RSS" href="https://www.lxpyll.top/atom.xml"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":2,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-78CVHQTCM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-78CVHQTCM7')</script><script>document.documentElement.setAttribute('data-theme','dark')</script><link rel="stylesheet" href="/css/custom.css?v=20261223-audit"><meta name="msvalidate.01" content="C77AD03ECD54E088B341BF1F23909B07"><meta name="generator" content="Hexo 8.1.2"></head><body><a class="skip-link" href="#content-inner">跳到主要内容</a><div class="bg-animation" id="web_bg" style="background-color: #fff4ea;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus" aria-hidden="true" inert="inert"><div class="avatar-img text-center"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">120</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">309</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">三色风</span></a><a class="nav-page-title" href="/"><span class="site-name">GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><button class="site-page social-icon search" type="button" aria-label="搜索"><i class="fas fa-search fa-fw"></i><span> 搜索</span></button></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><button id="toggle-menu" type="button" aria-label="打开导航菜单" aria-controls="sidebar-menus" aria-expanded="false"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></button></div></nav></header><main class="layout" id="content-inner" tabindex="-1"><div id="post"><div id="post-info"><h1 class="post-title">GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T15:30:00.000Z" title="发表于 2026-12-24 23:30:00">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T15:30:00.000Z" title="更新于 2026-12-24 23:30:00">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%80%E5%8F%91%E8%BF%90%E7%BB%B4/">开发运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span class="waline-pageview-count" data-path="/posts/2026/12/24/coreutils-9-13-build-compare/"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/2026/12/24/coreutils-9-13-build-compare/#post-comment"><span class="waline-comment-count" data-path="/posts/2026/12/24/coreutils-9-13-build-compare/"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><article class="container post-content" id="article-container"><p>Pádraig Brady 在 info-gnu 邮件列表发了 <a target="_blank" rel="noopener" href="https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00009.html">coreutils-9.13 released [stable]</a>，时间是 2026-12-23T21:39:04Z，北京时间 12 月 24 日早上 5:39。公告数了 450 个提交、25 个人，距 9.12 隔了 14 周。Phoronix 和 LWN 随后都报道了。</p>
+<p>这台 Debian 13 上的 coreutils 是 9.7-3。我把 9.12 和 9.13 的源码各自编译到单独的目录，不去动系统里的命令，然后挑 NEWS 里几条行为变化逐个对着跑。</p>
+<p><img src="/img/coreutils-9-13-announce-cover.png" alt="info-gnu 列表上 coreutils-9.13 发布公告页面截图"></p>
+<p><small>截图来源：lists.gnu.org&#x2F;archive&#x2F;html&#x2F;info-gnu&#x2F;2026-12&#x2F;msg00009.html，2026-12-24 晚用无头 Chrome 截取。</small></p>
+<h2 id="下载、验签、编译"><a href="#下载、验签、编译" class="headerlink" title="下载、验签、编译"></a>下载、验签、编译</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mkdir coreutils-build &amp;&amp; cd coreutils-build</span><br><span class="line">curl -sSLO https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz</span><br><span class="line">curl -sSLO https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz.sig</span><br><span class="line">curl -sSLO https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz</span><br></pre></td></tr></table></figure>
+
+<p>公告列出的签名指纹是 <code>6C37 DC12 121A 5006 BC1D B804 DF6F D971 3060 37D9</code>。这台机器原来没有这把公钥，我先把 GNU keyring 下下来，导进一个单独的 keyring 再验：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">curl -sSLo gnu-keyring.gpg https://ftp.gnu.org/gnu/gnu-keyring.gpg</span><br><span class="line">gpg --no-default-keyring --keyring ./gnu.kbx --import gnu-keyring.gpg</span><br><span class="line">gpg --no-default-keyring --keyring ./gnu.kbx --verify coreutils-9.13.tar.xz.sig coreutils-9.13.tar.xz</span><br></pre></td></tr></table></figure>
+
+<p>结果是 <code>Good signature from &quot;Pádraig Brady &lt;P@draigBrady.com&gt;&quot;</code>，指纹和公告一致。后面跟着一句这把钥匙没有被可信签名认证的警告，意思是 keyring 里有这把钥匙，但本机没有给它设信任，指纹对得上就行。</p>
+<p>公告里的 SHA256 是 base64 写的。直接拿 <code>sha256sum -c</code> 去核，会报 <code>no properly formatted checksum lines found</code>；换成 <code>cksum -a sha256 --check</code> 才显示 <code>coreutils-9.13.tar.xz: OK</code>，公告里也是推荐这个命令。</p>
+<p>编译前有两个坑。这台机器没装 <code>make</code>，<code>tar</code> 解 xz 时也报 <code>xz: Cannot exec</code>，要先装：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install -y make xz-utils</span><br></pre></td></tr></table></figure>
+
+<p>然后在源码目录外面建编译目录，这样源码树不会被生成的文件弄乱：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">tar -xJf coreutils-9.13.tar.xz</span><br><span class="line">mkdir build-9.13 &amp;&amp; cd build-9.13</span><br><span class="line">../coreutils-9.13/configure</span><br><span class="line">make -j8</span><br><span class="line">src/cut --version | head -1</span><br></pre></td></tr></table></figure>
+
+<p><code>configure</code> 给了几条 WARNING，说找不到 libacl、libselinux、libattr、libcap，会不带 ACL、SELinux、xattr、capability 支持。只是拿来对照命令行为，不影响。最后一行输出 <code>cut (GNU coreutils) 9.13</code>。9.12 用同样的办法编到 <code>b-9.12</code>，下文的 <code>../b-9.12/src</code> 就是它，<code>../build/src</code> 是 9.13。</p>
+<p>为什么不直接和系统的 9.7 比：中间隔着好几个版本。比如 <code>cut -c1-10</code> 处理中文，9.7 到 9.10 会从多字节字符中间切开，输出末尾是乱码，9.11 起才按字符切。拿 9.7 比出来的差别，不一定是 9.13 改的。</p>
+<h2 id="cp-i-拒绝覆盖，退出码变了"><a href="#cp-i-拒绝覆盖，退出码变了" class="headerlink" title="cp -i 拒绝覆盖，退出码变了"></a>cp -i 拒绝覆盖，退出码变了</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">echo a &gt; src.txt; echo b &gt; dst.txt</span><br><span class="line">printf &#x27;n\n&#x27; | ../b-9.12/src/cp -i src.txt dst.txt; echo &quot;exit=$?&quot;</span><br><span class="line">printf &#x27;n\n&#x27; | ../build/src/cp -i src.txt dst.txt; echo &quot;exit=$?&quot;</span><br></pre></td></tr></table></figure>
+
+<p>两边都问 <code>overwrite &#39;dst.txt&#39;?</code>，<code>dst.txt</code> 也都还是原来的 <code>b</code>。区别在退出码：9.12 是 1，9.13 是 0。<code>mv -i</code> 同样，回答 n 后 9.12 退出 1，9.13 退出 0，源文件都留着。系统的 9.7 也是 1。</p>
+<p>NEWS 说这是恢复 9.2 之前的行为，并且符合 POSIX.1-2024。</p>
+<p>对脚本有影响。我写了个小脚本：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">#!/bin/sh</span><br><span class="line">printf &#x27;n\n&#x27; | &quot;$CP&quot; -i src.txt dst.txt</span><br><span class="line">if [ $? -ne 0 ]; then echo &quot;copy reported failure&quot;; else echo &quot;copy reported success&quot;; fi</span><br></pre></td></tr></table></figure>
+
+<p><code>CP</code> 指向 9.12 时打印 <code>copy reported failure</code>，指向 9.13 时打印 <code>copy reported success</code>。文件其实都没被覆盖，只是脚本把「用户说不覆盖」当成了出错。反过来，原来靠退出码非 0 判断用户拒绝了覆盖的脚本，升到 9.13 以后会走进另一条分支。</p>
+<h2 id="printf、seq、factor"><a href="#printf、seq、factor" class="headerlink" title="printf、seq、factor"></a>printf、seq、factor</h2><p><code>printf &#39;%d\c&#39; x</code> 里 <code>x</code> 不是数字，两个版本都报 <code>expected a numeric value</code>，也都输出一个 <code>0</code>。退出码不同：9.12 是 0，9.13 是 1。NEWS 的说法是以前 <code>\c</code> 会把前面的错误吞掉，让命令总是退出 0。脚本里用 <code>printf</code> 转数字、又靠退出码判断成败的，会碰到这个差别。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">timeout 2 ../b-9.12/src/seq 1 1e-40 1 | wc -l</span><br><span class="line">timeout 2 ../build/src/seq 1 1e-40 1 | wc -l</span><br></pre></td></tr></table></figure>
+
+<p>步长 <code>1e-40</code> 小到加在 1 上不会改变数值。9.12 在 2 秒里一直重复输出 1，管道另一头 <code>wc -l</code> 数到七百多万行才被 <code>timeout</code> 截断；9.13 只输出一行 <code>1</code> 就结束。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">timeout 3 ../b-9.12/src/factor 146077762747232966952776282887314548659</span><br><span class="line">timeout 3 ../build/src/factor 146077762747232966952776282887314548659</span><br></pre></td></tr></table></figure>
+
+<p>这个 39 位数，9.12 跑满 3 秒没有任何输出，退出码 124。9.13 马上给出 <code>37853 3859080198325970648370704643946703</code>，退出码 0。NEWS 把这个数作为例子，写的是 infinite loops。</p>
+<p><img src="/img/coreutils-9-13-compare.png" alt="coreutils 9.12 与 9.13 在 cp -i、printf、seq、factor 上的输出对照"></p>
+<p><small>示意图，按 2026-12-24 晚在 Debian 13 上实际运行的输出整理，不是终端截图。</small></p>
+<h2 id="timeout-多了-q"><a href="#timeout-多了-q" class="headerlink" title="timeout 多了 -q"></a>timeout 多了 -q</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">../b-9.12/src/timeout -q 1 true</span><br><span class="line">../build/src/timeout -q 1 true</span><br></pre></td></tr></table></figure>
+
+<p>9.12 报 <code>invalid option -- &#39;q&#39;</code>，退出 125。9.13 正常执行，退出 0。</p>
+<p><code>-q</code> 和 <code>--verbose</code> 一起用时要注意顺序。<code>--verbose</code> 会在超时时打印 <code>sending signal TERM to command &#39;sleep&#39;</code>。我试了 <code>timeout --verbose -q 0.2 sleep 5</code>，这行没出现；换成 <code>timeout -q --verbose 0.2 sleep 5</code>，又出现了。手册里写的是两者都给时，以后出现的那个为准。另外 <code>timeout -q</code> 遇到不存在的命令，仍然会打印 <code>Try &#39;... --help&#39;</code> 那一行，退出 125。</p>
+<h2 id="速度"><a href="#速度" class="headerlink" title="速度"></a>速度</h2><p>公告说 <code>wc -m</code> 统计 ASCII 最多快 14 倍，UTF-8 最多快 7 倍，<code>cut -c</code> 在 UTF-8 下最多快 10 倍。我生成了一个 82 MB 的 ASCII 文件（200 万行）和一个约 67 MB 的中英混合 UTF-8 文件（100 万行），<code>LC_ALL=C.UTF-8</code>，各跑两遍，用 <code>date +%s%N</code> 计时：</p>
+<ul>
+<li><code>wc -m</code> ASCII：9.12 为 336 ms、278 ms，9.13 为 50 ms、45 ms</li>
+<li><code>wc -m</code> UTF-8：9.12 为 525 ms、463 ms，9.13 为 287 ms、282 ms</li>
+<li><code>cut -c1-10</code> UTF-8：9.12 为 349 ms、340 ms，9.13 为 189 ms、177 ms</li>
+</ul>
+<p><code>wc -m</code> 的计数两边一致。ASCII 那项接近公告说的倍数，UTF-8 的两项在这台机器上大约快一倍，没到 7 倍和 10 倍。</p>
+<h2 id="没装进系统"><a href="#没装进系统" class="headerlink" title="没装进系统"></a>没装进系统</h2><p>编出来的程序都留在编译目录里，<code>/usr/bin</code> 下的还是 9.7-3。Debian 13 的软件源里 coreutils 候选版本仍是 9.7-3，要不要等发行版更新，是另一回事。眼下想试 9.13 的新行为，按上面的办法编一份，用完整路径调用就够了。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00009.html">info-gnu 上的 coreutils-9.13 发布公告</a>、<a target="_blank" rel="noopener" href="https://ftp.gnu.org/gnu/coreutils/">GNU coreutils 下载目录</a>、源码包内的 NEWS 文件、<a target="_blank" rel="noopener" href="https://lwn.net/Articles/1116407/">LWN：GNU coreutils 9.13 released</a>、<a target="_blank" rel="noopener" href="https://www.phoronix.com/news/GNU-Coreutils-9.13">Phoronix：GNU Coreutils 9.13</a>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top">Levi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top/posts/2026/12/24/coreutils-9-13-build-compare/">https://www.lxpyll.top/posts/2026/12/24/coreutils-9-13-build-compare/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.lxpyll.top" target="_blank">三色风</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%99%E7%A8%8B/">教程</a><a class="post-meta__tags" href="/tags/Linux/">Linux</a><a class="post-meta__tags" href="/tags/coreutils/">coreutils</a><a class="post-meta__tags" href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行</a></div><div class="post-share"><div class="social-share" data-image="/img/coreutils-9-13-announce-cover.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat-reward-qr.jpg" alt="微信支付" loading="lazy" decoding="async"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay-reward-qr.jpg" alt="支付宝" loading="lazy" decoding="async"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/2026/12/25/crypto-com-hk-visa-card-cutoff/" title="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节"><img class="cover" src="/img/crypto-com-hk-visa-card-cutoff-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节</div></div><div class="info-2"><div class="info-item-1">昨天在 UCard Observer 看到 Crypto.com 香港卡又被顶到了最上面。今天 25 号，卡里余额最后能花、能提的日子是 12 月 31 日 23:59（香港时间），算上圣诞和元旦，真没几天了。 我去把 Crypto.com 帮助中心那篇 Hong Kong - Cessation of Crypto.com App services ...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/23/resident-agents-muse-grokbot-dot/" title="三家常驻智能体实测：Muse、Grok Bot、dot"><img class="cover" src="/img/resident-agents-muse-grokbot-dot-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">三家常驻智能体实测：Muse、Grok Bot、dot</div></div><div class="info-2"><div class="info-item-1"> 2026 年下半年，三家公司先后推出了同一种产品：常驻型个人智能体。xAI 的 Grok Bot 在 8 月 11 日先行，Meta 的 Muse 随后跟上，OpenAI 的 dot 9 月 29 日发布，12 月 2 日下放到 ChatGPT Plus。 把功能表摊开，三家几乎是同一副骨架。各自有云电脑和浏览器，有长期记忆，能在后台和定时任务里接着...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/2026/12/05/alpine-3-25-0-minirootfs-upgrade/" title="这台机器没有 Docker，我用 Alpine 3.25.0 的 minirootfs 在 bubblewrap 里核对了包版本，又把 3.24 升到了 3.25"><img class="cover" src="/img/alpine-3-25-0-minirootfs-upgrade-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-05</div><div class="info-item-2">这台机器没有 Docker，我用 Alpine 3.25.0 的 minirootfs 在 bubblewrap 里核对了包版本，又把 3.24 升到了 3.25</div></div><div class="info-2"><div class="info-item-1">Alpine 官方在 12 月 3 日发了 3.25.0，是 v3.25 稳定系列的首发。下载页 现在也写着 Current Alpine Version 3.25.0 (Released Dec 03, 2026)。这台 Debian 13 上没有 Docker，也没有 podman。我想核对公告里那几条版本号，就下了官方 minirootfs，用 ...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/17/github-cli-2-108-0-expiring-auth/" title="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件"><img class="cover" src="/img/github-cli-2-108-0-expiring-auth-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件</div></div><div class="info-2"><div class="info-item-1">GitHub 官方 CLI 的 v2.108.0 发布页写着 16 Dec 21:45，换算成北京时间是 12 月 17 日凌晨 05:45。这台 Debian 上 PATH 里的 gh 还是 2.103.0（2026-10-21）。发布说明开头就是 Security：两条漏洞已修，建议尽快升到 2.108.0。后面才写到 auth login 默认改...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/13/nodejs-24-24-0-december-security/" title="Node.js 12-09 安全包侧装记录：24.24.0 校验过了，PATH 里还是 24.22.3"><img class="cover" src="/img/nodejs-24-24-0-december-security-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-13</div><div class="info-item-2">Node.js 12-09 安全包侧装记录：24.24.0 校验过了，PATH 里还是 24.22.3</div></div><div class="info-2"><div class="info-item-1">这台 Debian 上 /usr/local/bin/node -v 打出来仍是 v24.22.3。官网 12 月 9 日那篇安全公告我今晚重新打开，HTTP 200，下载区列的补丁是 v22.24.0 &#x2F; v24.24.0 &#x2F; v26.15.0，最高严重级别写 HIGH。 24.24.0 发布页写着 2026-12-09, Ver...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/" title="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来"><img class="cover" src="/img/bitcoin-core-32-2rc1-verify-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="info-item-2">Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来</div></div><div class="info-2"><div class="info-item-1">bitcoindev 邮件列表 12 月 14 日有一封 fanquake 发的 Bitcoin Core 32.2rc1 release candidate is available，落款 Mon, 14 Dec 2026 02:26:23 -0800，也就是新加坡时间当天下午 18:26。我本来只是想看看 32.2 出了没有，结果看到的是候选版。邮...</div></div></div></a><a class="pagination-related" href="/posts/2026/11/27/systemd-263-rc1-manifest/" title="系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest"><img class="cover" src="/img/systemd-263-rc1-manifest-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">系统里的 systemd 还是 257，我拿今天的 263-rc1 在临时目录里跑了 systemd-manifest</div></div><div class="info-2"><div class="info-item-1">systemd 官方 GitHub 今天挂出了预发布标签 v263-rc1。接口里 published_at 是 2026-11-27T10:11:24Z，折成新加坡时间 18:11。注解标签指向的提交是 1802ecac737db650de07d2f8a70a186349aac49a，打标签的是 Luca Boccassi，时间 2026-11-27...</div></div></div></a><a class="pagination-related" href="/posts/2026/09/20/%E4%BA%A4%E8%B5%84%E6%96%99%E5%81%9A%E5%8D%B7%E5%86%85%E7%9B%AE%E5%BD%95%EF%BC%8CPDF%E9%A1%B5%E6%95%B0%E7%94%A8qpdf%E4%B8%80%E6%9D%A1%E5%BE%AA%E7%8E%AF%E8%B7%91%E5%AE%8C/" title="交资料做卷内目录，PDF页数用qpdf一条循环跑完"><img class="cover" src="/img/pdftoc-flow.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-20</div><div class="info-item-2">交资料做卷内目录，PDF页数用qpdf一条循环跑完</div></div><div class="info-2"><div class="info-item-1">上个月交一批水毁修复的施工资料，业主给的卷内目录模板上要填页数和页次。资料拆成一百多份 PDF，我点开前七八份看页数就开始烦了 —— 文件名和题名对不上、看完还要记数字再誊到表格里，这种活纯粹是耗人。后面那批我改成用命令跑，几秒钟出表。 一句话原理qpdf 有个参数 --show-npages，读一份 PDF 的页数，直接打印一个数字。它一次只能吃一个...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Levi</div><div class="author-info-description">三色风，记录生活与热爱</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">120</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">309</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Lxp1986"><i class="fab fa-github"></i><span>访问 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Lxp1986" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #b85c38;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客，持续更新中。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E3%80%81%E9%AA%8C%E7%AD%BE%E3%80%81%E7%BC%96%E8%AF%91"><span class="toc-number">1.</span> <span class="toc-text">下载、验签、编译</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#cp-i-%E6%8B%92%E7%BB%9D%E8%A6%86%E7%9B%96%EF%BC%8C%E9%80%80%E5%87%BA%E7%A0%81%E5%8F%98%E4%BA%86"><span class="toc-number">2.</span> <span class="toc-text">cp -i 拒绝覆盖，退出码变了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#printf%E3%80%81seq%E3%80%81factor"><span class="toc-number">3.</span> <span class="toc-text">printf、seq、factor</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#timeout-%E5%A4%9A%E4%BA%86-q"><span class="toc-number">4.</span> <span class="toc-text">timeout 多了 -q</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%9F%E5%BA%A6"><span class="toc-number">5.</span> <span class="toc-text">速度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B2%A1%E8%A3%85%E8%BF%9B%E7%B3%BB%E7%BB%9F"><span class="toc-number">6.</span> <span class="toc-text">没装进系统</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/25/crypto-com-hk-visa-card-cutoff/" title="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节"><img src="/img/crypto-com-hk-visa-card-cutoff-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节"/></a><div class="content"><a class="title" href="/posts/2026/12/25/crypto-com-hk-visa-card-cutoff/" title="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节">离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节</a><time datetime="2026-12-25T15:30:00.000Z" title="发表于 2026-12-25 23:30:00">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/24/coreutils-9-13-build-compare/" title="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了"><img src="/img/coreutils-9-13-announce-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了"/></a><div class="content"><a class="title" href="/posts/2026/12/24/coreutils-9-13-build-compare/" title="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了">GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了</a><time datetime="2026-12-24T15:30:00.000Z" title="发表于 2026-12-24 23:30:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/23/resident-agents-muse-grokbot-dot/" title="三家常驻智能体实测：Muse、Grok Bot、dot"><img src="/img/resident-agents-muse-grokbot-dot-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="三家常驻智能体实测：Muse、Grok Bot、dot"/></a><div class="content"><a class="title" href="/posts/2026/12/23/resident-agents-muse-grokbot-dot/" title="三家常驻智能体实测：Muse、Grok Bot、dot">三家常驻智能体实测：Muse、Grok Bot、dot</a><time datetime="2026-12-23T15:40:00.000Z" title="发表于 2026-12-23 23:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/23/aurora-silicon-linux-beta-apple-silicon-mac/" title="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性"><img src="/img/aurora-silicon-linux-beta-mac-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性"/></a><div class="content"><a class="title" href="/posts/2026/12/23/aurora-silicon-linux-beta-apple-silicon-mac/" title="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性">Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性</a><time datetime="2026-12-23T15:30:00.000Z" title="发表于 2026-12-23 23:30:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/21/bun-1-5-async-assertions-await/" title="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑"><img src="/img/bun-1-5-async-assertions-await-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑"/></a><div class="content"><a class="title" href="/posts/2026/12/21/bun-1-5-async-assertions-await/" title="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑">Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑</a><time datetime="2026-12-21T15:20:00.000Z" title="发表于 2026-12-21 23:20:00">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Levi</span></div><div class="footer_custom_text">三色风 | Levi</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"lang":"zh-CN","login":"enable","search":false,"imageUploader":false,"requiredMeta":["nick","mail"],"wordLimit":[2,1000],"pageSize":10,"locale":{"placeholder":"不用登录，填昵称和邮箱就能发。邮箱不会公开。"}}
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://comment.lxpyll.top',
+      pageview: true,
+      dark: 'html[data-theme="dark"]',
+      comment: true,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !false) {
+    if (false) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script src="/js/site-extras.js?v=20260921" defer></script><script async data-pjax src="https://cn.vercount.one/js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入关键词搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>

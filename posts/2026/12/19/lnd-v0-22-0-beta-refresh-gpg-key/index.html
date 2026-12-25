@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥 | 三色风</title><meta name="author" content="Levi"><meta name="copyright" content="Levi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1c1210"><meta name="description" content="LND v0.22.0-beta 于 2026-12-18T17:55:54Z（北京时间 12-19 01:55）发布。Release 页面提示验签前先刷新 Laolu 的 GPG 公钥：v0.22.0-beta tag 里的 roasbeef.asc 子钥到期日仍是 2026-10-29，用它验清单签名和 tag 时 Good signature 后面会多出 Note: This key has">
+<meta property="og:type" content="article">
+<meta property="og:title" content="tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥">
+<meta property="og:url" content="https://www.lxpyll.top/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/">
+<meta property="og:site_name" content="三色风">
+<meta property="og:description" content="LND v0.22.0-beta 于 2026-12-18T17:55:54Z（北京时间 12-19 01:55）发布。Release 页面提示验签前先刷新 Laolu 的 GPG 公钥：v0.22.0-beta tag 里的 roasbeef.asc 子钥到期日仍是 2026-10-29，用它验清单签名和 tag 时 Good signature 后面会多出 Note: This key has">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.lxpyll.top/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png">
+<meta property="article:published_time" content="2026-12-19T15:16:09.000Z">
+<meta property="article:modified_time" content="2026-12-19T15:16:09.000Z">
+<meta property="article:author" content="Levi">
+<meta property="article:tag" content="GPG">
+<meta property="article:tag" content="LND">
+<meta property="article:tag" content="Lightning">
+<meta property="article:tag" content="教程">
+<meta property="article:tag" content="校验">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.lxpyll.top/img/og.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥",
+  "url": "https://www.lxpyll.top/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/",
+  "image": "https://www.lxpyll.top/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png",
+  "datePublished": "2026-12-19T15:16:09.000Z",
+  "dateModified": "2026-12-19T15:16:09.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Levi",
+      "url": "https://www.lxpyll.top"
+    }
+  ],
+  "description": "LND v0.22.0-beta 于 2026-12-18T17:55:54Z（北京时间 12-19 01:55）发布。Release 页面提示验签前先刷新 Laolu 的 GPG 公钥：v0.22.0-beta tag 里的 roasbeef.asc 子钥到期日仍是 2026-10-29，用它验清单签名和 tag 时 Good signature 后面会多出 Note: This key has expired!，退出码仍为 0；导入 master 上延期到 2028-10-20 的公钥后该提示消失。linux-amd64 与 source 包 sha256 校验 OK，simnet 加 nochainbackend 可启动，BOLT 12 收款需要原生 SQL 后端。"
+}</script><link rel="shortcut icon" href="/img/levi-avatar.svg?v=smile-glass2"><link rel="canonical" href="https://www.lxpyll.top/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/"><link rel="alternate" type="application/atom+xml" title="三色风 RSS" href="https://www.lxpyll.top/atom.xml"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":2,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-78CVHQTCM7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-78CVHQTCM7')</script><script>document.documentElement.setAttribute('data-theme','dark')</script><link rel="stylesheet" href="/css/custom.css?v=20261223-audit"><meta name="msvalidate.01" content="C77AD03ECD54E088B341BF1F23909B07"><meta name="generator" content="Hexo 8.1.2"></head><body><a class="skip-link" href="#content-inner">跳到主要内容</a><div class="bg-animation" id="web_bg" style="background-color: #fff4ea;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus" aria-hidden="true" inert="inert"><div class="avatar-img text-center"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">120</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">309</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">三色风</span></a><a class="nav-page-title" href="/"><span class="site-name">tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><button class="site-page social-icon search" type="button" aria-label="搜索"><i class="fas fa-search fa-fw"></i><span> 搜索</span></button></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-box-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-tree"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fas fa-message"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><button id="toggle-menu" type="button" aria-label="打开导航菜单" aria-controls="sidebar-menus" aria-expanded="false"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></button></div></nav></header><main class="layout" id="content-inner" tabindex="-1"><div id="post"><div id="post-info"><h1 class="post-title">tag 里那份 Laolu 公钥已过期，验 LND v0.22.0-beta 前要换成 master 分支的新公钥</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-19T15:16:09.000Z" title="发表于 2026-12-19 23:16:09">2026-12-19</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-19T15:16:09.000Z" title="更新于 2026-12-19 23:16:09">2026-12-19</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%80%E5%8F%91%E8%BF%90%E7%BB%B4/">开发运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span class="waline-pageview-count" data-path="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/#post-comment"><span class="waline-comment-count" data-path="/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><article class="container post-content" id="article-container"><p>Lightning Labs 12 月 18 日发了 <a target="_blank" rel="noopener" href="https://lightning.engineering/posts/2026-12-18-lnd-0.22-launch/">LND v0.22-beta 的发布公告</a>。公告的说法挺重：所有节点都该升级，里面有关键修复，往后只有 v0.22 这条线继续维护，v0.21 和 v0.20 连安全修复都不给了。GitHub 上 <a target="_blank" rel="noopener" href="https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta">v0.22.0-beta 的 Release</a> 发布于 2026-12-18T17:55:54Z，北京时间 12 月 19 日 01:55。</p>
+<p>Release 页面「Verifying the Release」下面有个 Important 提示，大意是验这个版本前先刷新 Laolu 的 GPG 公钥。原因是 <code>v0.22.0-beta</code> tag 里带的那份，过期时间还是旧的，签名明明没问题，GnuPG 也可能报 <code>This key has expired!</code>。这种提示平时不多见，我在这台 Debian 13 上照着做了一遍。</p>
+<p><img src="/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png" alt="lnd v0.22.0-beta Release 页面截图，Important 提示要求验签前刷新 Laolu 的 GPG 公钥"></p>
+<p><small>截图来源：<a target="_blank" rel="noopener" href="https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta">https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta</a> ，2026-12-19 晚用无头 Chrome 截取。</small></p>
+<h2 id="下载"><a href="#下载" class="headerlink" title="下载"></a>下载</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">gh release download v0.22.0-beta -R lightningnetwork/lnd \</span><br><span class="line">  -p &#x27;manifest*&#x27; -p &#x27;lnd-linux-amd64-v0.22.0-beta.tar.gz&#x27; -p &#x27;lnd-source-v0.22.0-beta.tar.gz&#x27;</span><br><span class="line">curl -sSfLO https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/roasbeef.asc</span><br></pre></td></tr></table></figure>
+
+<p>清单旁边有 5 个 .sig，签名人是 boris、roasbeef、suheb、yyforyongyu 和 ziggie1984。源码仓库用 <code>--filter=blob:none</code> 部分克隆下来，切到 <code>v0.22.0-beta</code>，提交是 <code>116a9f60</code>，tag 里的公钥就在 <code>scripts/keys/roasbeef.asc</code>。</p>
+<h2 id="两份公钥差在哪"><a href="#两份公钥差在哪" class="headerlink" title="两份公钥差在哪"></a>两份公钥差在哪</h2><p>tag 里那份，<code>gpg --show-keys</code> 看到的是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">pub   ed25519 2024-10-21 [SC]</span><br><span class="line">sub   cv25519 2024-10-21 [E] [expired: 2026-10-29]</span><br><span class="line">sub   ed25519 2024-10-21 [A] [expired: 2026-10-29]</span><br><span class="line">sub   ed25519 2024-10-21 [S] [expired: 2026-10-29]</span><br></pre></td></tr></table></figure>
+
+<p>master 上那份：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">pub   ed25519 2024-10-21 [SC]</span><br><span class="line">      A5B6 1896 952D 9FDA 83BC  054C DC42 612E 8923 7182</span><br><span class="line">sub   cv25519 2024-10-21 [E] [expires: 2028-10-20]</span><br><span class="line">sub   ed25519 2024-10-21 [A] [expires: 2028-10-20]</span><br><span class="line">sub   ed25519 2024-10-21 [S] [expires: 2028-10-20]</span><br><span class="line">      2962 1268 1AAD F056 56A2  CDEE 9052 5F7D EEE0 AD86</span><br></pre></td></tr></table></figure>
+
+<p>主指纹一样，签名用的子钥 <code>2962 1268 ... EEE0 AD86</code> 也一样，区别只在三个子钥的到期日，从 2026-10-29 延到 2028-10-20。master 上做这次延期的提交是 <code>b3aca334</code>，时间 2026-12-18T18:05:15Z，比 Release 发布晚了十分钟左右。tag 打在这之前，所以里面还是旧日期。</p>
+<h2 id="先用-tag-里的公钥"><a href="#先用-tag-里的公钥" class="headerlink" title="先用 tag 里的公钥"></a>先用 tag 里的公钥</h2><p>公钥不往默认钥匙串里放，单独开目录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">export GNUPGHOME=$PWD/gnupg-tag</span><br><span class="line">mkdir -p -m 700 $GNUPGHOME</span><br><span class="line">gpg --import scripts/keys/*.asc</span><br><span class="line">gpg --verify manifest-roasbeef-v0.22.0-beta.sig manifest-v0.22.0-beta.txt</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">gpg: Signature made Fri Dec 18 13:01:20 2026 CST</span><br><span class="line">gpg:                using EDDSA key 296212681AADF05656A2CDEE90525F7DEEE0AD86</span><br><span class="line">gpg: Good signature from &quot;Olaoluwa Osuntokun &lt;laolu32@gmail.com&gt;&quot; [unknown]</span><br><span class="line">gpg: Note: This key has expired!</span><br><span class="line">Primary key fingerprint: A5B6 1896 952D 9FDA 83BC  054C DC42 612E 8923 7182</span><br><span class="line">     Subkey fingerprint: 2962 1268 1AAD F056 56A2  CDEE 9052 5F7D EEE0 AD86</span><br></pre></td></tr></table></figure>
+
+<p><code>Good signature</code> 下面跟着 <code>Note: This key has expired!</code>，退出码却是 0。<code>git verify-tag v0.22.0-beta</code> 也是这样，签名时间 12 月 18 日 09:35（gpg 显示 CST），一样的 Good signature 加一样的 Note。另外四个人 boris、suheb、yyforyongyu、ziggie1984 的签名没有这句。</p>
+<h2 id="换-master-上的公钥"><a href="#换-master-上的公钥" class="headerlink" title="换 master 上的公钥"></a>换 master 上的公钥</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gpg --import roasbeef-master.asc</span><br></pre></td></tr></table></figure>
+
+<p>导入时提示 <code>3 new signatures</code>，就是把延期后的子钥签名合进来了。再验一次，过期那句没了，换成 <code>WARNING: This key is not certified with a trusted signature!</code>。这句只是说我没给这把钥匙设信任，签名本身没问题。另建一个只放 master 公钥的钥匙串，结果相同。</p>
+<p>导入前按提示对了主指纹 <code>A5B61896952D9FDA83BC054CDC42612E89237182</code>，一致。不过这份公钥是从同一个仓库的 master 拿的，要更放心，最好再从别的渠道比一下指纹。</p>
+<p><img src="/img/lnd-v0-22-0-beta-refresh-gpg-key-steps.png" alt="示意图：tag 内公钥与 master 公钥验签输出对照"></p>
+<p><small>示意图，按本机实际命令输出整理，不是终端截图。</small></p>
+<h2 id="哈希"><a href="#哈希" class="headerlink" title="哈希"></a>哈希</h2><p><code>sha256sum -c --ignore-missing manifest-v0.22.0-beta.txt</code> 对两个包都回了 <code>OK</code>。linux-amd64 包是 <code>dceb30aa6275a162d7940035bb9de40a57dafacd68584d2f426550059ebe84ed</code>，跟 Release 附件的 digest 一样。解开后 <code>./lnd --version</code> 输出 <code>lnd version 0.22.0-beta commit=v0.22.0-beta</code>，lncli 也一样。<code>file</code> 看是静态链接。</p>
+<h2 id="时间戳证明没验成"><a href="#时间戳证明没验成" class="headerlink" title="时间戳证明没验成"></a>时间戳证明没验成</h2><p>Release 还附了 OpenTimestamps 证明，要在本地用 <code>ots verify</code> 验。我在单独的 venv 里装了 opentimestamps-client 0.8.0，清单和 roasbeef 签名两个证明都跑了。四个日历服务器都给了 attestation，然后卡住：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Could not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: &#x27;/home/box/.bitcoin/.cookie&#x27;) ...</span><br></pre></td></tr></table></figure>
+
+<p>它要连本地比特币节点比对区块，这台机器没有同步主网的节点。所以这一步没有结论。</p>
+<h2 id="在-simnet-上起一下"><a href="#在-simnet-上起一下" class="headerlink" title="在 simnet 上起一下"></a>在 simnet 上起一下</h2><p>校验完想看看二进制能不能跑。simnet 加 <code>bitcoin.node=nochainbackend</code>，不接链后端；目录放临时目录，RPC 和监听都绑 127.0.0.1，再加 <code>noseedbackup=true</code> 跳过交互建钱包。起来以后：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lncli --network=simnet --lnddir=... --rpcserver=127.0.0.1:20019 getinfo</span><br></pre></td></tr></table></figure>
+
+<p><code>version</code> 是 <code>0.22.0-beta commit=v0.22.0-beta</code>，<code>commit_hash</code> 为 <code>116a9f6049b8d537ed6d0cfb04336501b7daf447</code>，<code>block_height</code> 1，<code>wallet_synced</code> true。日志里一直刷 <code>Unable to retrieve initial bootstrap peers: no addresses found</code>，没种子节点，这个模式下不奇怪。<code>addinvoice</code> 能开出 <code>lnsb</code> 开头的 simnet 发票。</p>
+<p>BOLT 12 收款也试了。默认 bbolt 后端加 <code>--protocol.bolt12-offers</code>，直接退出：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">failed to load config: ValidateConfig: protocol.bolt12-offers needs db.use-native-sql</span><br></pre></td></tr></table></figure>
+
+<p>改成 <code>--db.backend=sqlite --db.use-native-sql --db.use-native-sql-wallet --protocol.bolt12-offers</code> 就能起来。启动日志里有 <code>17/u offers</code> 和 <code>18/u bolt12_invoices</code> 两条迁移，跟 Release 开头说的升级会新增这两张表对得上。</p>
+<p><code>lncli createoffer</code> 倒是没成功：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">build offer paths: build message paths: could not find any routes to self for blinded message path construction</span><br></pre></td></tr></table></figure>
+
+<p>节点一个 peer 都没有，默认要往 offer 里写盲化路径，找不到路。加 <code>--public_node_id</code> 后拿到了 <code>lno1</code> 开头的 offer，<code>decodeoffer</code> 显示 <code>offer_issuer_id</code> 就是本节点的 identity pubkey，<code>listoffers</code> 里也有它。有 peer 的节点上默认方式能不能正常生成，我这边没法验证。</p>
+<p>最后两个 lnd 进程都用 SIGINT 停掉，日志有 <code>Shutdown complete</code>，pgrep 确认没有残留。</p>
+<h2 id="升级前留意"><a href="#升级前留意" class="headerlink" title="升级前留意"></a>升级前留意</h2><p>Release 开头写了，用了 <code>db.sqlite.skipmigrations</code> 或 <code>db.postgres.skipmigrations</code> 的原生 SQL 节点，要先自己建好 <code>offers</code> 和 <code>bolt12_invoices</code> 再启动；旧 KVDB 钱包和原生 SQL 钱包之间不支持自动迁移。公告里还提到新通道必须用 anchor，<code>sat_per_byte</code> 已移除，脚本要改用 <code>sat_per_vbyte</code>。这几条我没在真实节点上试过，照原文记下。</p>
+<p>从源码重新构建比对二进制，Release 要求 Go 1.27.5，这台机器是 1.27.3，没做。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta">GitHub Release v0.22.0-beta</a>、<a target="_blank" rel="noopener" href="https://lightning.engineering/posts/2026-12-18-lnd-0.22-launch/">Lightning Labs 发布公告</a>、<a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/roasbeef.asc">master 上的 roasbeef.asc</a>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top">Levi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.lxpyll.top/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/">https://www.lxpyll.top/posts/2026/12/19/lnd-v0-22-0-beta-refresh-gpg-key/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.lxpyll.top" target="_blank">三色风</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%99%E7%A8%8B/">教程</a><a class="post-meta__tags" href="/tags/GPG/">GPG</a><a class="post-meta__tags" href="/tags/%E6%A0%A1%E9%AA%8C/">校验</a><a class="post-meta__tags" href="/tags/LND/">LND</a><a class="post-meta__tags" href="/tags/Lightning/">Lightning</a></div><div class="post-share"><div class="social-share" data-image="/img/lnd-v0-22-0-beta-refresh-gpg-key-cover.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat-reward-qr.jpg" alt="微信支付" loading="lazy" decoding="async"/></a><div class="post-qr-code-desc">微信支付</div></li><li class="reward-item"><a href="/img/alipay-reward-qr.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay-reward-qr.jpg" alt="支付宝" loading="lazy" decoding="async"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/2026/12/20/systemd-263-protectsystem-run-readonly/" title="ProtectSystem=strict 下的 /run 在 systemd 263 改回只读，Debian sid 已收 263-1"><img class="cover" src="/img/systemd-263-protectsystem-run-readonly-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">ProtectSystem=strict 下的 /run 在 systemd 263 改回只读，Debian sid 已收 263-1</div></div><div class="info-2"><div class="info-item-1">systemd 263 是 12 月 17 日发的，GitHub Release 上的时间 2026-12-17T14:49:07Z，北京时间 22:49。Phoronix 同一天的报道标题写的是 Initial Rust Code，我本来也以为这版主要看 Rust，结果 Release 正文开头不兼容变更那一节，第一条讲的是 &#x2F;run：  ...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/18/iphone-xs-max-6s-plus-obsolete/" title="过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单"><img class="cover" src="/img/iphone-xs-max-6s-plus-obsolete-cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">过保修后还能不能找 Apple 修：iPhone XS Max 和 6s Plus 已在 12 月 17 日进入停产名单</div></div><div class="info-2"><div class="info-item-1">本来今晚想看看 iOS 27.3.1 有没有动静，MacRumors 上先撞见 17 号 11:06 am PST 那条 iPhone 6s Plus and iPhone XS Max Now Obsolete。obsolete 我顺手翻成停产不卖了，心想这两台早买不到，没什么可看。 点开 Apple 支持的 Obtaining service fo...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/2026/12/15/bitcoin-core-32-2rc1-verify/" title="Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来"><img class="cover" src="/img/bitcoin-core-32-2rc1-verify-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="info-item-2">Bitcoin Core 32.2rc1 校验记录：SHA256SUMS 上有 10 个签名，regtest 起得来</div></div><div class="info-2"><div class="info-item-1">bitcoindev 邮件列表 12 月 14 日有一封 fanquake 发的 Bitcoin Core 32.2rc1 release candidate is available，落款 Mon, 14 Dec 2026 02:26:23 -0800，也就是新加坡时间当天下午 18:26。我本来只是想看看 32.2 出了没有，结果看到的是候选版。邮...</div></div></div></a><a class="pagination-related" href="/posts/2026/09/03/MoneyPrinterTurbo%E8%B7%91%E8%A7%A3%E8%AF%B4%E8%A7%86%E9%A2%91%E6%B5%81%E6%B0%B4%E7%BA%BF-%E4%BB%8E%E9%83%A8%E7%BD%B2%E5%88%B0%E8%B7%91%E9%80%9A/" title="MoneyPrinterTurbo 跑解说视频流水线，从部署到跑通"><img class="cover" src="/img/mpt-pipeline.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-03</div><div class="info-item-2">MoneyPrinterTurbo 跑解说视频流水线，从部署到跑通</div></div><div class="info-2"><div class="info-item-1">我要做一批中文解说短视频——城市航拍、乡村风光那种，画面配旁白。手动剪太慢，就试了开源的 MoneyPrinterTurbo（Python 写的），它把文案、配音、拼素材、烧字幕、合成一条命令串完。文案走 DeepSeek 的接口（兼容 OpenAI 格式），配音用 Edge TTS，这俩都不要钱，素材用自己手头的视频。跑通之后发现真正卡人的不是部署，...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/17/github-cli-2-108-0-expiring-auth/" title="GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件"><img class="cover" src="/img/github-cli-2-108-0-expiring-auth-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">GitHub CLI 2.108.0：默认改用可过期凭据，codespace cp 会拒收以 - 开头的本地文件</div></div><div class="info-2"><div class="info-item-1">GitHub 官方 CLI 的 v2.108.0 发布页写着 16 Dec 21:45，换算成北京时间是 12 月 17 日凌晨 05:45。这台 Debian 上 PATH 里的 gh 还是 2.103.0（2026-10-21）。发布说明开头就是 Security：两条漏洞已修，建议尽快升到 2.108.0。后面才写到 auth login 默认改...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/21/bun-1-5-async-assertions-await/" title="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑"><img class="cover" src="/img/bun-1-5-async-assertions-await-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-21</div><div class="info-item-2">Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑</div></div><div class="info-2"><div class="info-item-1">Bun 1.5 在 12 月 18 日发布，GitHub Release 的发布时间是 2026-12-18T22:02:22Z，换算成北京时间是 12 月 19 日早上 6:02。官方博客 Bun 1.5 开头讲的是新的 bun compile，可以把 TypeScript 和 JavaScript 提前编译成机器码。往下翻到 breaking ch...</div></div></div></a><a class="pagination-related" href="/posts/2026/08/25/FreeCAD%E5%AF%BCDXF%E4%B8%A2%E6%96%87%E5%AD%97%E6%A0%87%E6%B3%A8-%E6%8D%A2%E6%97%A7%E7%89%88%E5%AF%BC%E5%87%BA%E5%99%A8%E5%B0%B1%E5%A5%BD%E4%BA%86/" title="FreeCAD 导 DXF 丢文字标注，换旧版导出器就好了"><img class="cover" src="/img/fc-dxf-exporters.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-25</div><div class="info-item-2">FreeCAD 导 DXF 丢文字标注，换旧版导出器就好了</div></div><div class="info-2"><div class="info-item-1">画施工图这行，FreeCAD 出图之后绕不开一步：导 DXF。我的流程是 FreeCAD 里画好，导 DXF 给做预算的或者施工队，对方用 LibreCAD 或者 CAD 打开接着干活。 上个月给一个村道项目的排水断面图收尾，画完导 DXF 发出去，隔天对方回一句：标注呢？我打开文件一看，线都在，尺寸标注全没了，图上的文字说明也一个不剩。图能看，但没尺...</div></div></div></a><a class="pagination-related" href="/posts/2026/12/24/coreutils-9-13-build-compare/" title="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了"><img class="cover" src="/img/coreutils-9-13-announce-cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-24</div><div class="info-item-2">GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了</div></div><div class="info-2"><div class="info-item-1">Pádraig Brady 在 info-gnu 邮件列表发了 coreutils-9.13 released [stable]，时间是 2026-12-23T21:39:04Z，北京时间 12 月 24 日早上 5:39。公告数了 450 个提交、25 个人，距 9.12 隔了 14 周。Phoronix 和 LWN 随后都报道了。 这台 Debia...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/levi-avatar.svg?v=smile-glass2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Levi</div><div class="author-info-description">三色风，记录生活与热爱</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">120</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">309</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Lxp1986"><i class="fab fa-github"></i><span>访问 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Lxp1986" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #b85c38;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客，持续更新中。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD"><span class="toc-number">1.</span> <span class="toc-text">下载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E4%BB%BD%E5%85%AC%E9%92%A5%E5%B7%AE%E5%9C%A8%E5%93%AA"><span class="toc-number">2.</span> <span class="toc-text">两份公钥差在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%94%A8-tag-%E9%87%8C%E7%9A%84%E5%85%AC%E9%92%A5"><span class="toc-number">3.</span> <span class="toc-text">先用 tag 里的公钥</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2-master-%E4%B8%8A%E7%9A%84%E5%85%AC%E9%92%A5"><span class="toc-number">4.</span> <span class="toc-text">换 master 上的公钥</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%88%E5%B8%8C"><span class="toc-number">5.</span> <span class="toc-text">哈希</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%B6%E9%97%B4%E6%88%B3%E8%AF%81%E6%98%8E%E6%B2%A1%E9%AA%8C%E6%88%90"><span class="toc-number">6.</span> <span class="toc-text">时间戳证明没验成</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8-simnet-%E4%B8%8A%E8%B5%B7%E4%B8%80%E4%B8%8B"><span class="toc-number">7.</span> <span class="toc-text">在 simnet 上起一下</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%87%E7%BA%A7%E5%89%8D%E7%95%99%E6%84%8F"><span class="toc-number">8.</span> <span class="toc-text">升级前留意</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/25/crypto-com-hk-visa-card-cutoff/" title="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节"><img src="/img/crypto-com-hk-visa-card-cutoff-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节"/></a><div class="content"><a class="title" href="/posts/2026/12/25/crypto-com-hk-visa-card-cutoff/" title="离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节">离 12 月 31 日只剩六天，Crypto.com 香港 Visa 预付卡清退的几个细节</a><time datetime="2026-12-25T15:30:00.000Z" title="发表于 2026-12-25 23:30:00">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/24/coreutils-9-13-build-compare/" title="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了"><img src="/img/coreutils-9-13-announce-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了"/></a><div class="content"><a class="title" href="/posts/2026/12/24/coreutils-9-13-build-compare/" title="GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了">GNU coreutils 9.13 编译对照：cp -i 拒绝覆盖不再算失败，seq 和 factor 的死循环也修了</a><time datetime="2026-12-24T15:30:00.000Z" title="发表于 2026-12-24 23:30:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/23/resident-agents-muse-grokbot-dot/" title="三家常驻智能体实测：Muse、Grok Bot、dot"><img src="/img/resident-agents-muse-grokbot-dot-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="三家常驻智能体实测：Muse、Grok Bot、dot"/></a><div class="content"><a class="title" href="/posts/2026/12/23/resident-agents-muse-grokbot-dot/" title="三家常驻智能体实测：Muse、Grok Bot、dot">三家常驻智能体实测：Muse、Grok Bot、dot</a><time datetime="2026-12-23T15:40:00.000Z" title="发表于 2026-12-23 23:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/23/aurora-silicon-linux-beta-apple-silicon-mac/" title="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性"><img src="/img/aurora-silicon-linux-beta-mac-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性"/></a><div class="content"><a class="title" href="/posts/2026/12/23/aurora-silicon-linux-beta-apple-silicon-mac/" title="Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性">Aurora Silicon 开放 Apple 芯片 Mac 的 Linux 公开 beta，设备支持页上 M6 iMac 仍标着实验性</a><time datetime="2026-12-23T15:30:00.000Z" title="发表于 2026-12-23 23:30:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2026/12/21/bun-1-5-async-assertions-await/" title="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑"><img src="/img/bun-1-5-async-assertions-await-cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑"/></a><div class="content"><a class="title" href="/posts/2026/12/21/bun-1-5-async-assertions-await/" title="Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑">Bun 1.5 的 .resolves 不再等 Promise 落地，没写 await 的测试在 1.5.0 上会先往下跑</a><time datetime="2026-12-21T15:20:00.000Z" title="发表于 2026-12-21 23:20:00">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Levi</span></div><div class="footer_custom_text">三色风 | Levi</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"lang":"zh-CN","login":"enable","search":false,"imageUploader":false,"requiredMeta":["nick","mail"],"wordLimit":[2,1000],"pageSize":10,"locale":{"placeholder":"不用登录，填昵称和邮箱就能发。邮箱不会公开。"}}
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://comment.lxpyll.top',
+      pageview: true,
+      dark: 'html[data-theme="dark"]',
+      comment: true,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.8.0/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !false) {
+    if (false) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script src="/js/site-extras.js?v=20260921" defer></script><script async data-pjax src="https://cn.vercount.one/js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入关键词搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
